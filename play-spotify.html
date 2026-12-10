@@ -1,1558 +1,1554 @@
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SpotiStream — Search, Play, Download & Favorites</title>
+  <title>Spotify Web Player - Rafa Official Edition</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-          },
-          colors: {
-            spotify: {
-              green: '#1DB954',
-              greenHover: '#1ed760',
-              black: '#000000',
-              base: '#121212',
-              elevated: '#181818',
-              highlight: '#282828',
-              subdued: '#A7A7A7',
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* ============================================================================
+       TEMA DARK CYBER-NEBULA GLASSMORPHISM (Rafa Official Edition)
+       ============================================================================ */
     * {
       box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
 
     body {
-      background-color: #000000;
-      color: #ffffff;
-      font-family: 'Inter', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      background-color: #07090e;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(30, 215, 96, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 85% 12%, rgba(56, 189, 248, 0.13) 0%, transparent 42%),
+        radial-gradient(circle at 50% 88%, rgba(139, 92, 246, 0.10) 0%, transparent 45%),
+        radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+      color: #f8fafc;
       overflow-x: hidden;
-      user-select: none;
+    }
+
+    /* Kontainer Kaca Transparan */
+    .rafa-glass {
+      background: rgba(15, 19, 28, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Kartu Item Lagu */
+    .rafa-card {
+      background: rgba(20, 25, 38, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .rafa-card:hover {
+      background: rgba(28, 35, 52, 0.9);
+      border-color: rgba(30, 215, 96, 0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 0 18px rgba(30, 215, 96, 0.12);
+    }
+
+    /* Tombol Sekunder Rafa Official */
+    .rafa-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .rafa-btn:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.16);
+    }
+
+    .rafa-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* Tombol Utama Hijau Spotify */
+    .rafa-btn-primary {
+      background: linear-gradient(135deg, #1ed760 0%, #10b981 100%);
+      color: #04130a;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      font-weight: 700;
+      box-shadow: 0 4px 16px rgba(30, 215, 96, 0.3);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .rafa-btn-primary:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(30, 215, 96, 0.45);
+    }
+
+    .rafa-btn-primary:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* Tab Aktif */
+    .rafa-tab-active {
+      background: linear-gradient(135deg, rgba(30, 215, 96, 0.22), rgba(56, 189, 248, 0.16));
+      border-color: rgba(30, 215, 96, 0.5) !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 18px rgba(30, 215, 96, 0.16);
     }
 
     /* Custom Scrollbar */
     ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
     }
     ::-webkit-scrollbar-track {
-      background: transparent;
+      background: #07090e;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.18);
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(255, 255, 255, 0.35);
+      background: rgba(30, 215, 96, 0.55);
     }
 
-    /* Ambient Top Gradient */
-    .spotify-ambient {
-      background: linear-gradient(180deg, rgba(29, 185, 84, 0.22) 0%, rgba(18, 18, 18, 0.95) 280px, #121212 100%);
-    }
-
-    /* Equalizer Bars Animation */
-    .eq-bar {
-      width: 3px;
-      background-color: #1DB954;
-      border-radius: 2px;
-      animation: eqBounce 0.8s ease-in-out infinite alternate;
-    }
-    .eq-bar:nth-child(1) { height: 6px; animation-delay: 0.1s; }
-    .eq-bar:nth-child(2) { height: 14px; animation-delay: 0.3s; }
-    .eq-bar:nth-child(3) { height: 9px; animation-delay: 0.2s; }
-    .eq-bar:nth-child(4) { height: 12px; animation-delay: 0.4s; }
-
-    .paused .eq-bar {
-      animation-play-state: paused;
-      height: 4px !important;
-    }
-
-    @keyframes eqBounce {
-      0% { height: 4px; }
-      100% { height: 16px; }
-    }
-
-    /* Heart Pop Animation */
-    @keyframes heartPop {
-      0% { transform: scale(1); }
-      40% { transform: scale(1.38); }
-      75% { transform: scale(0.92); }
-      100% { transform: scale(1); }
-    }
-    .heart-pop {
-      animation: heartPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-
-    /* Custom Range Slider */
+    /* Range Slider Progress & Volume */
     input[type="range"].spotify-slider {
       -webkit-appearance: none;
       appearance: none;
-      background: transparent;
-      cursor: pointer;
-    }
-    input[type="range"].spotify-slider::-webkit-slider-runnable-track {
-      height: 4px;
+      background: rgba(255, 255, 255, 0.18);
+      height: 5px;
       border-radius: 9999px;
+      cursor: pointer;
+      outline: none;
     }
     input[type="range"].spotify-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      height: 12px;
-      width: 12px;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
       background: #ffffff;
-      margin-top: -4px;
-      opacity: 0;
-      transition: opacity 0.15s ease, transform 0.15s ease;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+      box-shadow: 0 0 8px rgba(30, 215, 96, 0.85);
+      cursor: pointer;
+      transition: transform 0.15s ease;
     }
-    .slider-group:hover input[type="range"].spotify-slider::-webkit-slider-thumb,
-    input[type="range"].spotify-slider:active::-webkit-slider-thumb {
-      opacity: 1;
-      transform: scale(1.1);
+    input[type="range"].spotify-slider:hover::-webkit-slider-thumb {
+      transform: scale(1.2);
     }
 
-    /* Glass Player Bar */
-    .glass-player {
-      background: rgba(14, 14, 14, 0.94);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
+    /* Animasi Equalizer */
+    @keyframes eqBar1 { 0%, 100% { height: 4px; } 50% { height: 14px; } }
+    @keyframes eqBar2 { 0%, 100% { height: 13px; } 50% { height: 5px; } }
+    @keyframes eqBar3 { 0%, 100% { height: 6px; } 50% { height: 15px; } }
+    .eq-bar-1 { animation: eqBar1 0.7s infinite ease-in-out; }
+    .eq-bar-2 { animation: eqBar2 0.55s infinite ease-in-out; }
+    .eq-bar-3 { animation: eqBar3 0.8s infinite ease-in-out; }
 
-    /* Spin Slow for Vinyl Effect */
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+    /* Animasi Pop Favorit */
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.35); }
+      100% { transform: scale(1); }
     }
-    .spin-playing {
-      animation: spinSlow 18s linear infinite;
-    }
-    .spin-paused {
-      animation: spinSlow 18s linear infinite;
-      animation-play-state: paused;
+    .heart-pop {
+      animation: heartPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
   </style>
 </head>
-<body class="h-screen flex flex-col bg-black text-white antialiased">
+<body class="select-none">
 
-  <!-- Hidden HTML5 Audio Engine -->
-  <audio id="audioPlayer" crossorigin="anonymous" preload="auto"></audio>
-
-  <!-- Toast Notification Container -->
-  <div id="toastContainer" class="fixed top-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none max-w-xs w-full"></div>
-
-  <!-- Main App Shell -->
-  <div class="flex-1 flex overflow-hidden p-0 md:p-2 md:pb-0 gap-2">
-
-    <!-- Desktop Sidebar -->
-    <aside class="hidden md:flex flex-col w-64 lg:w-72 gap-2 shrink-0">
-      <!-- Brand & Navigation Card -->
-      <div class="bg-spotify-base rounded-xl p-4 flex flex-col gap-4">
-        <div class="flex items-center gap-3 px-2 pt-1">
-          <div class="w-9 h-9 rounded-full bg-spotify-green flex items-center justify-center shadow-lg shadow-spotify-green/25">
-            <svg class="w-5 h-5 text-black" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
-            </svg>
-          </div>
-          <div>
-            <h1 class="font-bold text-base tracking-tight leading-none">SpotiStream</h1>
-            <span class="text-[11px] text-spotify-green font-medium">Search • Play • Download</span>
-          </div>
-        </div>
-
-        <nav class="flex flex-col gap-1">
-          <button onclick="switchTab('search')" id="nav-search" class="nav-btn flex items-center gap-3.5 px-3 py-2.5 rounded-lg text-sm font-semibold text-white bg-spotify-highlight transition">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
-            </svg>
-            Cari & Putar
-          </button>
-
-          <button onclick="switchTab('favorites')" id="nav-favorites" class="nav-btn flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-spotify-subdued hover:text-white hover:bg-spotify-elevated transition">
-            <span class="flex items-center gap-3.5">
-              <svg class="w-5 h-5 text-spotify-green" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-              </svg>
-              Favorit Saya
-            </span>
-            <span id="favCountBadge" class="bg-spotify-green/20 text-spotify-green text-xs font-bold px-2 py-0.5 rounded-full">0</span>
-          </button>
-
-          <button onclick="switchTab('downloader')" id="nav-downloader" class="nav-btn flex items-center gap-3.5 px-3 py-2.5 rounded-lg text-sm font-semibold text-spotify-subdued hover:text-white hover:bg-spotify-elevated transition">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            Download Link URL
-          </button>
-        </nav>
-      </div>
-
-      <!-- Library / Quick Favorites Preview & Engine Info -->
-      <div class="bg-spotify-base rounded-xl p-4 flex-1 flex flex-col justify-between overflow-hidden">
-        <div class="flex flex-col gap-3 overflow-y-auto pr-1">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-spotify-subdued">Koleksi Favorit</span>
-            <button onclick="playAllFavorites()" class="text-xs text-spotify-green hover:underline font-semibold">Putar Semua</button>
-          </div>
-          <div id="sidebarFavList" class="flex flex-col gap-1.5">
-            <!-- Populated dynamically -->
-          </div>
-        </div>
-
-        <!-- Scraper Mode / API Settings Box -->
-        <div class="mt-4 pt-3 border-t border-white/10 flex flex-col gap-2">
-          <div class="flex items-center justify-between text-xs">
-            <span class="text-spotify-subdued">Engine Scraper</span>
-            <span id="engineStatusPill" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-spotify-green/20 text-spotify-green">Hybrid Live</span>
-          </div>
-          <button onclick="openSettingsModal()" class="w-full py-2 px-3 rounded-lg bg-spotify-elevated hover:bg-spotify-highlight text-xs font-medium text-white/90 flex items-center justify-center gap-2 transition">
-            <svg class="w-3.5 h-3.5 text-spotify-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-            </svg>
-            Pengaturan Endpoint & API
-          </button>
-        </div>
-      </div>
-    </aside>
-
-    <!-- Main Content Workspace -->
-    <main class="flex-1 bg-spotify-base md:rounded-xl overflow-y-auto spotify-ambient relative flex flex-col">
-
-      <!-- Sticky Top Header & Search Bar -->
-      <header class="sticky top-0 z-30 bg-spotify-base/80 backdrop-blur-xl px-4 md:px-6 py-3.5 border-b border-white/5 flex flex-wrap items-center justify-between gap-3">
-        <!-- Mobile Brand + Search Input -->
-        <div class="flex items-center gap-3 flex-1 min-w-[240px] max-w-2xl">
-          <div class="md:hidden w-8 h-8 rounded-full bg-spotify-green flex items-center justify-center shrink-0">
-            <svg class="w-4 h-4 text-black" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
-            </svg>
-          </div>
-
-          <div class="relative flex-1 group">
-            <svg class="w-4 h-4 text-spotify-subdued group-focus-within:text-white absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none transition" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
-            </svg>
-            <input
-              id="searchInput"
-              type="text"
-              placeholder="Cari lagu, artis, atau tempel URL Spotify..."
-              class="w-full bg-[#242424] hover:bg-[#2a2a2a] focus:bg-[#2a2a2a] text-sm text-white placeholder-spotify-subdued pl-10 pr-20 py-2.5 rounded-full border border-transparent focus:border-white/25 outline-none transition"
-            />
-            <div class="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
-              <button id="clearSearchBtn" onclick="clearSearch()" class="hidden p-1 text-spotify-subdued hover:text-white rounded-full">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
-              </button>
-              <button onclick="triggerSearch()" class="bg-spotify-green hover:bg-spotify-greenHover text-black text-xs font-bold px-3 py-1 rounded-full transition">
-                Cari
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Mobile Tab Switcher + Settings -->
-        <div class="flex items-center gap-2">
-          <div class="flex md:hidden bg-[#242424] p-1 rounded-full text-xs font-semibold">
-            <button onclick="switchTab('search')" id="mnav-search" class="px-3 py-1 rounded-full bg-spotify-green text-black">Cari</button>
-            <button onclick="switchTab('favorites')" id="mnav-favorites" class="px-3 py-1 rounded-full text-spotify-subdued">Favorit (<span id="mFavCount">0</span>)</button>
-            <button onclick="switchTab('downloader')" id="mnav-downloader" class="px-3 py-1 rounded-full text-spotify-subdued">URL</button>
-          </div>
-
-          <button onclick="openSettingsModal()" title="Pengaturan API & Node Server" class="md:hidden p-2 rounded-full bg-[#242424] text-white/80 hover:text-white">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-            </svg>
-          </button>
-        </div>
-      </header>
-
-      <!-- TAB 1: SEARCH & PLAY VIEW -->
-      <section id="tab-search" class="p-4 md:p-6 flex flex-col gap-6 pb-32">
-        <!-- Quick Pick Trending Chips -->
-        <div class="flex flex-col gap-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-spotify-subdued">Pencarian Populer & Cepat</span>
-            <span id="searchSourceBadge" class="text-[11px] text-spotify-subdued">Klik lagu untuk langsung memutar</span>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="quickSearch('Lean On Major Lazer')" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-spotify-green hover:text-black text-xs font-semibold transition">🔥 Lean On</button>
-            <button onclick="quickSearch('Tulus Hati-Hati di Jalan')" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-spotify-green hover:text-black text-xs font-semibold transition">🇮🇩 Hati-Hati di Jalan</button>
-            <button onclick="quickSearch('The Weeknd Blinding Lights')" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-spotify-green hover:text-black text-xs font-semibold transition">✨ Blinding Lights</button>
-            <button onclick="quickSearch('Die With A Smile Bruno Mars')" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-spotify-green hover:text-black text-xs font-semibold transition">🎧 Die With A Smile</button>
-            <button onclick="quickSearch('NIKI Lowkey')" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-spotify-green hover:text-black text-xs font-semibold transition">🌙 NIKI - Lowkey</button>
-            <button onclick="quickSearch('Mahalini Sial')" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-spotify-green hover:text-black text-xs font-semibold transition">🎶 Mahalini - Sial</button>
-          </div>
-        </div>
-
-        <!-- Top Hero / Featured Result + Track List -->
-        <div id="searchStatusArea" class="hidden py-12 flex flex-col items-center justify-center text-center gap-3">
-          <div class="w-10 h-10 border-4 border-spotify-green border-t-transparent rounded-full animate-spin"></div>
-          <p class="text-sm text-spotify-subdued font-medium" id="searchStatusText">Mencari lagu di Spotify...</p>
-        </div>
-
-        <div id="resultsContainer" class="flex flex-col gap-6">
-          <!-- Featured Top Match Card + Song Rows -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-            <!-- Top Match Highlight -->
-            <div class="lg:col-span-5 flex flex-col gap-3">
-              <h2 class="text-lg font-bold tracking-tight">Hasil Teratas</h2>
-              <div id="topMatchCard" class="bg-spotify-elevated hover:bg-spotify-highlight rounded-2xl p-5 transition duration-300 group relative cursor-pointer border border-white/5 shadow-xl">
-                <!-- Populated by JS -->
-              </div>
-            </div>
-
-            <!-- Song List -->
-            <div class="lg:col-span-7 flex flex-col gap-3">
-              <div class="flex items-center justify-between">
-                <h2 class="text-lg font-bold tracking-tight">Daftar Lagu</h2>
-                <span id="resultCountLabel" class="text-xs text-spotify-subdued">0 lagu ditemukan</span>
-              </div>
-              <div id="trackListRows" class="flex flex-col gap-1.5">
-                <!-- Populated by JS -->
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 2: FAVORITES VIEW -->
-      <section id="tab-favorites" class="hidden p-4 md:p-6 flex-col gap-6 pb-32">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 bg-gradient-to-r from-spotify-green/25 via-emerald-900/20 to-transparent p-6 rounded-2xl border border-white/10">
-          <div class="flex items-center gap-4">
-            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-gradient-to-br from-spotify-green to-emerald-700 flex items-center justify-center shadow-2xl shrink-0">
-              <svg class="w-9 h-9 text-black" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-              </svg>
-            </div>
-            <div>
-              <span class="text-xs font-bold uppercase tracking-widest text-spotify-green">Playlist Pribadi</span>
-              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-0.5">Lagu Favorit</h2>
-              <p id="favSummaryText" class="text-xs sm:text-sm text-spotify-subdued mt-1">0 lagu tersimpan di perangkat Anda</p>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-2.5">
-            <button onclick="playAllFavorites()" class="px-5 py-2.5 rounded-full bg-spotify-green hover:bg-spotify-greenHover text-black font-bold text-sm flex items-center gap-2 shadow-lg shadow-spotify-green/20 transition transform active:scale-95">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              Putar Semua
-            </button>
-          </div>
-        </div>
-
-        <div id="favoritesListContainer" class="flex flex-col gap-2">
-          <!-- Populated dynamically -->
-        </div>
-      </section>
-
-      <!-- TAB 3: DIRECT SPOTIFY URL DOWNLOADER (-download) -->
-      <section id="tab-downloader" class="hidden p-4 md:p-6 flex-col gap-6 pb-32 max-w-3xl mx-auto w-full">
-        <div class="bg-spotify-elevated rounded-2xl p-6 border border-white/10 shadow-xl flex flex-col gap-5">
-          <div class="flex items-start gap-4">
-            <div class="w-12 h-12 rounded-xl bg-spotify-green/20 text-spotify-green flex items-center justify-center shrink-0">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </div>
-            <div>
-              <h2 class="text-xl font-bold">Spotify Track URL Downloader</h2>
-              <p class="text-xs sm:text-sm text-spotify-subdued mt-1">
-                Sesuai fungsi <code class="text-spotify-green bg-black/40 px-1.5 py-0.5 rounded">dlScrape()</code> pada <code class="text-white/80">snippet.js</code>. Tempel tautan lagu Spotify untuk memutar atau mengunduh audio secara langsung.
-              </p>
-            </div>
-          </div>
-
-          <div class="flex flex-col sm:flex-row gap-2.5">
-            <input
-              id="directUrlInput"
-              type="url"
-              placeholder="https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT"
-              class="flex-1 bg-[#242424] text-sm text-white placeholder-spotify-subdued px-4 py-3 rounded-xl border border-white/10 focus:border-spotify-green outline-none"
-            />
-            <button onclick="handleDirectUrlSubmit()" id="directDlBtn" class="px-6 py-3 rounded-xl bg-spotify-green hover:bg-spotify-greenHover text-black font-bold text-sm flex items-center justify-center gap-2 transition shrink-0">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              Proses & Unduh
-            </button>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2 text-xs text-spotify-subdued">
-            <span>Contoh URL:</span>
-            <button onclick="document.getElementById('directUrlInput').value='https://open.spotify.com/track/7qiZfU4dY1lWllzX7mPBI3'" class="text-spotify-green hover:underline">Shape of You</button>
-            <span>•</span>
-            <button onclick="document.getElementById('directUrlInput').value='https://open.spotify.com/track/0VjIjW4GlUZAMYd2vXMi3b'" class="text-spotify-green hover:underline">Blinding Lights</button>
-          </div>
-
-          <!-- Direct URL Result Box -->
-          <div id="directResultBox" class="hidden bg-black/40 rounded-xl p-4 border border-white/10 flex flex-col gap-3">
-            <!-- Populated dynamically -->
-          </div>
-        </div>
-      </section>
-    </main>
+  <!-- Toast Notifikasi (Pengganti alert) -->
+  <div id="toastBox" class="fixed top-5 right-5 z-50 hidden items-center gap-3 rafa-glass text-white px-4 py-3 rounded-xl shadow-2xl max-w-sm">
+    <span id="toastIcon" class="w-2.5 h-2.5 rounded-full bg-[#1ed760] shrink-0"></span>
+    <p id="toastMessage" class="text-sm font-medium leading-snug"></p>
   </div>
 
-  <!-- STICKY BOTTOM SPOTIFY MEDIA PLAYER BAR -->
-  <footer class="glass-player z-40 px-3 sm:px-6 py-2.5 sm:py-3 flex flex-col md:flex-row items-center justify-between gap-2 md:gap-4 shrink-0">
+  <!-- ============================================================================
+       CONTAINER UTAMA TERPUSAT (max-width: 960px, padding: 16px, padding-bottom: 104px)
+       ============================================================================ -->
+  <div class="w-full max-w-[960px] mx-auto p-4 pb-[104px] space-y-4">
 
-    <!-- Left: Now Playing Info + Favorite + Download -->
-    <div class="flex items-center justify-between md:justify-start gap-3 w-full md:w-[30%] min-w-0">
-      <div class="flex items-center gap-3 min-w-0 flex-1">
-        <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-lg overflow-hidden bg-spotify-elevated shrink-0 shadow-lg border border-white/10">
+    <!-- 1. HEADER ATAS (Proporsi Sedang & Rapi) -->
+    <header class="rafa-glass rounded-2xl px-4 py-3.5">
+      <!-- Baris 1: Header Bar (Tinggi ~48px, Sejajar Kiri-Kanan) -->
+      <div class="h-10 flex items-center justify-between gap-3 w-full">
+        <a
+          href="index.html"
+          title="Kembali ke index.html"
+          class="rafa-btn inline-flex items-center gap-1.5 text-white px-3.5 py-2 text-[13px] font-semibold whitespace-nowrap shrink-0"
+        >
+          <svg class="w-4 h-4 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Back</span>
+        </a>
+
+        <!-- Logo Spotify Resmi Sedang (26x26px) + Judul 'Spotify' (18px, nowrap) -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <svg class="w-[26px] h-[26px] text-[#1ed760] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-label="Spotify Logo">
+            <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+          </svg>
+          <span class="text-[18px] font-bold tracking-tight text-white whitespace-nowrap">Spotify</span>
+        </div>
+      </div>
+
+      <!-- Baris 2: Search Bar Sedang (max-width: 680px, height: 42px) -->
+      <form id="searchForm" class="w-full max-w-[680px] mx-auto mt-3">
+        <div class="h-[42px] w-full flex items-center gap-2 bg-white/[0.07] hover:bg-white/[0.09] focus-within:bg-white/[0.11] rounded-xl pl-3.5 pr-1.5 border border-white/15 focus-within:border-[#1ed760] focus-within:ring-2 focus-within:ring-[#1ed760]/20 transition">
+          <!-- Ikon Kaca Pembesar (16px) -->
+          <svg class="w-4 h-4 text-slate-400 shrink-0 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Cari judul lagu atau artis..."
+            autocomplete="off"
+            class="flex-1 min-w-0 h-full bg-transparent text-white placeholder-slate-400 text-[14px] outline-none"
+          />
+
+          <!-- Tombol Clear (X) Kecil -->
+          <button
+            type="button"
+            id="clearSearchBtn"
+            onclick="clearSearchInput()"
+            title="Hapus pencarian"
+            class="hidden w-6 h-6 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white items-center justify-center shrink-0 transition"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+
+          <!-- Tombol Submit Cari Sedang (height: 32px, padding: 0 18px, font-size: 13px) -->
+          <button
+            type="submit"
+            id="searchBtn"
+            class="rafa-btn-primary h-[32px] px-[18px] text-[13px] rounded-lg inline-flex items-center justify-center whitespace-nowrap shrink-0"
+          >
+            Cari
+          </button>
+        </div>
+      </form>
+
+      <!-- Chip Pencarian Cepat Sedang -->
+      <div class="w-full max-w-[680px] mx-auto mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-0.5">
+        <span class="text-[11px] font-medium text-slate-400 whitespace-nowrap shrink-0 mr-0.5">Populer:</span>
+        <button type="button" onclick="quickSearch('Karena Kamu Geisha')" class="text-[11px] rafa-btn px-2.5 py-1 text-slate-200 whitespace-nowrap shrink-0">Karena Kamu</button>
+        <button type="button" onclick="quickSearch('Komang Raim Laode')" class="text-[11px] rafa-btn px-2.5 py-1 text-slate-200 whitespace-nowrap shrink-0">Komang</button>
+        <button type="button" onclick="quickSearch('Sial Mahalini')" class="text-[11px] rafa-btn px-2.5 py-1 text-slate-200 whitespace-nowrap shrink-0">Sial</button>
+        <button type="button" onclick="quickSearch('Hati-Hati di Jalan Tulus')" class="text-[11px] rafa-btn px-2.5 py-1 text-slate-200 whitespace-nowrap shrink-0">Tulus</button>
+        <button type="button" onclick="quickSearch('Lean On Major Lazer')" class="text-[11px] rafa-btn px-2.5 py-1 text-slate-200 whitespace-nowrap shrink-0">Lean On</button>
+      </div>
+    </header>
+
+    <!-- 2. TAB NAVIGASI SEDANG & KARTU LAGU UNGGULAN RINGKAS -->
+    <section class="space-y-3.5">
+      <!-- Baris Tab Pill Sedang (padding: 7px 14px, font-size: 13px) -->
+      <div class="flex items-center justify-between gap-2.5 flex-wrap">
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="tabExploreBtn"
+            onclick="switchView('explore')"
+            class="rafa-btn rafa-tab-active px-[14px] py-[7px] text-[13px] font-semibold text-slate-300 inline-flex items-center gap-1.5 whitespace-nowrap"
+          >
+            <span>🎵 Jelajahi Lagu</span>
+          </button>
+
+          <button
+            type="button"
+            id="tabFavBtn"
+            onclick="switchView('favorites')"
+            class="rafa-btn px-[14px] py-[7px] text-[13px] font-semibold text-slate-300 inline-flex items-center gap-1.5 whitespace-nowrap"
+          >
+            <span>❤️ Favorit (<span id="topFavCount">0</span>)</span>
+          </button>
+        </div>
+
+        <span id="sourceBadge" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-300 border border-sky-500/25 whitespace-nowrap">
+          Rekomendasi
+        </span>
+      </div>
+
+      <!-- Compact Hero Card (padding: 16px, cover 84x84px, judul 18px, artis 13px) -->
+      <div class="rafa-glass relative overflow-hidden bg-gradient-to-r from-[#1ed760]/12 via-[#131a29]/90 to-[#38bdf8]/12 rounded-2xl p-4 flex items-center gap-4">
+        <!-- Cover Album 84x84px -->
+        <div class="w-[84px] h-[84px] rounded-xl overflow-hidden shadow-lg border border-white/15 shrink-0">
           <img
-            id="playerCover"
-            src="https://placehold.co/120x120/181818/1DB954?text=Music"
-            alt="Album Cover"
+            id="heroCover"
+            src="https://i.scdn.co/image/ab67616d0000b273e01598c7b6925cc318e29bcf"
+            onerror="this.src='https://placehold.co/200x200/121622/1ed760?text=Spotify'"
+            alt="Cover Lagu"
             class="w-full h-full object-cover"
           />
-          <div id="playerEqualizer" class="paused hidden absolute inset-0 bg-black/50 flex items-end justify-center gap-1 pb-2.5">
-            <span class="eq-bar"></span>
-            <span class="eq-bar"></span>
-            <span class="eq-bar"></span>
-            <span class="eq-bar"></span>
+        </div>
+
+        <!-- Judul / Artis / Album + Tombol Aksi Ringkas -->
+        <div class="flex-1 min-w-0">
+          <div class="inline-flex items-center gap-1.5 bg-black/40 border border-white/10 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider text-[#1ed760] mb-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#1ed760] animate-pulse"></span>
+            <span id="heroBadge" class="whitespace-nowrap">Lagu Teratas</span>
+          </div>
+
+          <h1 id="heroTitle" class="text-[18px] font-bold text-white truncate leading-snug">Karena Kamu</h1>
+          <p class="text-[13px] text-slate-300 truncate mt-0.5">
+            <span id="heroArtist" class="text-white font-medium">Geisha</span> •
+            <span id="heroAlbum">Meraih Bintang</span> •
+            <span id="heroYear">2011</span> (<span id="heroDuration">3:54</span>)
+          </p>
+
+          <!-- Grup Tombol Sedang & Rapi -->
+          <div class="mt-2.5 flex items-center gap-2 flex-wrap">
+            <button
+              type="button"
+              id="heroPlayBtn"
+              onclick="playHeroTrack()"
+              class="rafa-btn-primary h-8 px-4 text-xs inline-flex items-center gap-1.5 whitespace-nowrap"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5.14v14l11-7-11-7z"/>
+              </svg>
+              <span>Play</span>
+            </button>
+
+            <button
+              type="button"
+              id="heroFavBtn"
+              onclick="toggleHeroFavorite()"
+              class="rafa-btn h-8 px-3 text-xs font-semibold text-white inline-flex items-center gap-1.5 whitespace-nowrap"
+            >
+              <svg id="heroFavIcon" class="w-3.5 h-3.5 text-slate-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+              <span id="heroFavText">Favorit</span>
+            </button>
+
+            <button
+              type="button"
+              id="heroDownloadBtn"
+              onclick="downloadHeroTrack()"
+              class="rafa-btn h-8 px-3 text-xs font-semibold text-sky-300 hover:text-white border-sky-500/30 inline-flex items-center gap-1.5 whitespace-nowrap"
+            >
+              <svg class="w-3.5 h-3.5 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download MP3</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DAFTAR HASIL PENCARIAN / LAGU FAVORIT -->
+    <section class="rafa-glass rounded-2xl p-4 sm:p-5 space-y-3">
+      <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+        <div class="min-w-0">
+          <h2 id="sectionHeading" class="text-[15px] sm:text-base font-bold text-white truncate">Hasil Pencarian & Rekomendasi</h2>
+          <p id="searchStatusText" class="text-[11px] text-slate-400 truncate mt-0.5">Klik Play untuk memutar via NexaDev API, ♥ untuk Favorit, atau ⬇️ untuk Download MP3.</p>
+        </div>
+      </div>
+
+      <!-- Loading Skeleton -->
+      <div id="loadingSkeleton" class="hidden space-y-2">
+        <div class="h-[66px] bg-white/5 rounded-xl animate-pulse"></div>
+        <div class="h-[66px] bg-white/5 rounded-xl animate-pulse"></div>
+        <div class="h-[66px] bg-white/5 rounded-xl animate-pulse"></div>
+      </div>
+
+      <!-- List Lagu -->
+      <div id="trackList" class="space-y-2">
+        <!-- Item lagu dirender oleh JS -->
+      </div>
+    </section>
+
+    <!-- 4. FOOTER CREATOR DI BAGIAN BAWAH DAFTAR LAGU -->
+    <footer class="pt-1 pb-2 text-center">
+      <div class="inline-flex items-center gap-2 rafa-glass px-4 py-2 rounded-full text-xs text-slate-300 whitespace-nowrap">
+        <span class="w-2 h-2 rounded-full bg-[#1ed760] shrink-0"></span>
+        <span>Created by <strong class="text-white font-bold">Rapa</strong> • <a href="https://www.rafaofficial.my.id/" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 font-semibold transition">Rafa Official Theme</a></span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ============================================================================
+       5. BOTTOM AUDIO PLAYER BAR (Fixed, Tinggi 78px, 3 Kolom Proporsional)
+       ============================================================================ -->
+  <div class="fixed bottom-0 left-0 right-0 h-[78px] rafa-glass border-t border-white/15 px-3 sm:px-5 z-40">
+    <div class="w-full max-w-[960px] h-full mx-auto flex items-center justify-between gap-3">
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ============================================================================
+       5. BOTTOM AUDIO PLAYER BAR (Fixed, Tinggi Proporsional 84px, 3 Kolom Rapi)
+       ============================================================================ -->
+  <div class="fixed bottom-0 left-0 right-0 h-[84px] rafa-glass border-t border-white/15 px-3 sm:px-6 z-40">
+    <div class="w-full max-w-[1100px] h-full mx-auto flex items-center justify-between gap-3">
+
+      <!-- Kolom 1 (Kiri): Info Lagu, Cover & Tombol Favorit -->
+      <div class="flex items-center gap-3 w-[32%] sm:w-[30%] min-w-[135px]">
+        <div class="relative w-12 h-12 sm:w-13 sm:h-13 rounded-xl overflow-hidden bg-slate-800 border border-white/15 shrink-0 shadow-md">
+          <img
+            id="playerCover"
+            src="https://i.scdn.co/image/ab67616d0000b273e01598c7b6925cc318e29bcf"
+            onerror="this.src='https://placehold.co/150x150/121622/1ed760?text=Music'"
+            alt="Now Playing"
+            class="w-full h-full object-cover"
+          />
+          <div id="audioLoadingOverlay" class="hidden absolute inset-0 bg-black/75 items-center justify-center">
+            <div class="w-5 h-5 border-2 border-[#1ed760] border-t-transparent rounded-full animate-spin"></div>
           </div>
         </div>
 
         <div class="min-w-0 flex-1">
-          <div class="flex items-center gap-2">
-            <h4 id="playerTitle" class="text-sm font-bold text-white truncate">Pilih lagu untuk diputar</h4>
+          <div class="flex items-center gap-1.5">
+            <p id="playerTitle" class="text-xs sm:text-sm font-bold text-white truncate">Karena Kamu</p>
+            <div id="equalizerAnim" class="hidden items-end gap-0.5 h-3 shrink-0">
+              <span class="w-0.5 bg-[#1ed760] eq-bar-1"></span>
+              <span class="w-0.5 bg-[#1ed760] eq-bar-2"></span>
+              <span class="w-0.5 bg-[#1ed760] eq-bar-3"></span>
+            </div>
           </div>
-          <p id="playerArtist" class="text-xs text-spotify-subdued truncate">SpotiStream Player</p>
+          <p id="playerArtist" class="text-[11px] sm:text-xs text-slate-400 truncate">Geisha</p>
+          <p id="playerMeta" class="text-[10px] text-[#1ed760] truncate">Siap diputar</p>
         </div>
-      </div>
 
-      <!-- Player Quick Actions: Favorite & Download -->
-      <div class="flex items-center gap-1.5 shrink-0">
         <button
+          type="button"
           id="playerFavBtn"
-          onclick="toggleCurrentFavorite()"
-          title="Tambah ke Favorit"
-          class="p-2 rounded-full text-spotify-subdued hover:text-white hover:bg-white/10 transition"
+          onclick="toggleCurrentPlayingFavorite()"
+          title="Simpan ke Lagu Favorit"
+          class="p-2 rounded-xl hover:bg-white/10 transition shrink-0"
         >
-          <svg id="playerFavIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-          </svg>
-        </button>
-
-        <button
-          id="playerDownloadBtn"
-          onclick="downloadCurrentTrack()"
-          title="Download Lagu Ini"
-          class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-spotify-green/15 hover:bg-spotify-green text-spotify-green hover:text-black text-xs font-bold transition"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line>
-          </svg>
-          <span class="hidden sm:inline">Download</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Center: Playback Controls & Progress Seekbar -->
-    <div class="flex flex-col items-center gap-1.5 w-full md:w-[40%] max-w-xl">
-      <div class="flex items-center gap-5">
-        <button onclick="toggleShuffle()" id="shuffleBtn" title="Acak (Shuffle)" class="text-spotify-subdued hover:text-white transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line>
-          </svg>
-        </button>
-
-        <button onclick="playPrev()" title="Sebelumnya" class="text-spotify-subdued hover:text-white transition">
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
-        </button>
-
-        <button
-          id="playPauseBtn"
-          onclick="togglePlayPause()"
-          title="Putar / Jeda"
-          class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white hover:scale-105 active:scale-95 text-black flex items-center justify-center shadow-md transition"
-        >
-          <svg id="playIcon" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          <svg id="pauseIcon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-        </button>
-
-        <button onclick="playNext()" title="Berikutnya" class="text-spotify-subdued hover:text-white transition">
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
-        </button>
-
-        <button onclick="toggleRepeat()" id="repeatBtn" title="Ulangi (Repeat)" class="text-spotify-subdued hover:text-white transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+          <svg id="playerFavIcon" class="w-5 h-5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
           </svg>
         </button>
       </div>
 
-      <!-- Progress Bar -->
-      <div class="flex items-center gap-2.5 w-full slider-group">
-        <span id="currentTimeLabel" class="text-[11px] text-spotify-subdued w-9 text-right tabular-nums">0:00</span>
-        <div class="relative flex-1 flex items-center">
+      <!-- Kolom 2 (Tengah): Kontrol Play/Pause & Progress Bar Waktu -->
+      <div class="flex flex-col items-center justify-center flex-1 max-w-md">
+        <div class="flex items-center gap-4 mb-1">
+          <button type="button" onclick="skipTime(-10)" title="Mundur 10 detik" class="text-slate-400 hover:text-white transition p-1">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="mainPlayPauseBtn"
+            onclick="togglePlayPause()"
+            title="Play / Pause"
+            class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#1ed760] to-emerald-400 hover:scale-105 active:scale-95 text-slate-950 flex items-center justify-center shadow-lg shadow-[#1ed760]/30 transition"
+          >
+            <svg id="iconPlay" class="w-5 h-5 ml-0.5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5.14v14l11-7-11-7z"/>
+            </svg>
+            <svg id="iconPause" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+            </svg>
+          </button>
+
+          <button type="button" onclick="skipTime(10)" title="Maju 10 detik" class="text-slate-400 hover:text-white transition p-1">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="w-full flex items-center gap-2">
+          <span id="currentTimeLabel" class="text-[11px] text-slate-400 w-9 text-right tabular-nums">0:00</span>
           <input
-            id="seekSlider"
             type="range"
+            id="progressBar"
             min="0"
             max="100"
             value="0"
             step="0.1"
-            class="spotify-slider w-full z-10"
+            class="spotify-slider flex-1"
           />
-          <div class="absolute inset-x-0 h-1 bg-white/20 rounded-full overflow-hidden pointer-events-none">
-            <div id="seekFill" class="h-full bg-spotify-green w-0 transition-all duration-75"></div>
-          </div>
-        </div>
-        <span id="totalTimeLabel" class="text-[11px] text-spotify-subdued w-9 tabular-nums">0:30</span>
-      </div>
-    </div>
-
-    <!-- Right: Volume & Extra Controls (Desktop) -->
-    <div class="hidden md:flex items-center justify-end gap-3 w-[30%]">
-      <button onclick="toggleMute()" id="muteBtn" class="text-spotify-subdued hover:text-white transition">
-        <svg id="volHighIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-        </svg>
-        <svg id="volMuteIcon" class="w-5 h-5 hidden text-red-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>
-        </svg>
-      </button>
-
-      <div class="relative w-24 flex items-center slider-group">
-        <input id="volumeSlider" type="range" min="0" max="1" step="0.02" value="0.85" class="spotify-slider w-full z-10" />
-        <div class="absolute inset-x-0 h-1 bg-white/20 rounded-full overflow-hidden pointer-events-none">
-          <div id="volumeFill" class="h-full bg-white w-[85%]"></div>
+          <span id="totalDurationLabel" class="text-[11px] text-slate-400 w-9 tabular-nums">3:54</span>
         </div>
       </div>
-    </div>
-  </footer>
 
-  <!-- SETTINGS & NODE.JS BACKEND CODE MODAL -->
-  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-spotify-elevated border border-white/10 rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between">
-        <div>
-          <h3 class="text-lg font-bold">Konfigurasi Scraper & Server Node.js</h3>
-          <p class="text-xs text-spotify-subdued">Hubungkan langsung ke endpoint `snippet.js` atau gunakan mode Hybrid Browser</p>
-        </div>
-        <button onclick="closeSettingsModal()" class="p-1.5 rounded-full hover:bg-white/10 text-spotify-subdued hover:text-white">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      <!-- Kolom 3 (Kanan): Tombol Download MP3 & Kontrol Volume -->
+      <div class="flex items-center justify-end gap-2.5 w-auto sm:w-[30%]">
+        <button
+          type="button"
+          id="playerDownloadBtn"
+          onclick="downloadCurrentPlayingTrack()"
+          title="Download MP3 Lagu Ini"
+          class="rafa-btn h-9 px-3 text-xs font-semibold text-sky-300 hover:text-white border-sky-500/30 inline-flex items-center gap-1.5 shrink-0"
+        >
+          <svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span class="hidden md:inline">MP3</span>
         </button>
-      </div>
 
-      <div class="p-6 overflow-y-auto flex flex-col gap-5 text-sm">
-        <!-- Custom Backend URL -->
-        <div class="flex flex-col gap-2">
-          <label class="font-semibold text-xs uppercase tracking-wider text-spotify-subdued">Local / Custom API Backend URL (Opsional)</label>
-          <div class="flex gap-2">
-            <input id="customBackendInput" type="text" placeholder="http://localhost:3000" class="flex-1 bg-[#242424] px-3.5 py-2 rounded-lg text-sm border border-white/10 focus:border-spotify-green outline-none" />
-            <button onclick="saveBackendSettings()" class="px-4 py-2 rounded-lg bg-spotify-green text-black font-bold text-xs">Simpan</button>
-          </div>
-          <p class="text-xs text-spotify-subdued">Jika kosong, aplikasi otomatis mencoba endpoint `spotidown.org` & fallback streaming instan di browser tanpa CORS error.</p>
-        </div>
-
-        <!-- Node.js Server Wrapper for snippet.js -->
-        <div class="flex flex-col gap-2">
-          <div class="flex items-center justify-between">
-            <label class="font-semibold text-xs uppercase tracking-wider text-spotify-green">Kode Server Express untuk `snippet.js` (server.js)</label>
-            <button onclick="copyServerCode()" class="px-3 py-1 rounded-md bg-white/10 hover:bg-white/20 text-xs font-semibold transition">Salin Kode</button>
-          </div>
-          <pre id="serverCodeBlock" class="bg-black/70 p-3.5 rounded-xl text-[11px] text-emerald-300 overflow-x-auto border border-white/10 leading-relaxed"><code>// Jalankan: npm i express cors axios form-data && node server.js
-const express = require('express');
-const cors = require('cors');
-const { execFile } = require('child_process');
-const app = express();
-app.use(cors());
-app.use(express.json());
-
-app.get('/api/search', (req, res) => {
-  execFile('node', ['snippet.js', '-search', req.query.q || ''], (err, stdout) => {
-    res.type('json').send(stdout || JSON.stringify({ ok: false, error: err?.message }));
-  });
-});
-
-app.post('/api/download', (req, res) => {
-  execFile('node', ['snippet.js', '-download', req.body.spotify_url || ''], (err, stdout) => {
-    res.type('json').send(stdout || JSON.stringify({ ok: false, error: err?.message }));
-  });
-});
-
-app.listen(3000, () => console.log('SpotiStream API berjalan di http://localhost:3000'));</code></pre>
+        <div class="hidden sm:flex items-center gap-2 w-24 md:w-28">
+          <button type="button" onclick="toggleMute()" id="muteBtn" class="text-slate-400 hover:text-white transition shrink-0">
+            <svg id="volIconHigh" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+            </svg>
+            <svg id="volIconMute" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+            </svg>
+          </button>
+          <input
+            type="range"
+            id="volumeSlider"
+            min="0"
+            max="1"
+            step="0.02"
+            value="0.85"
+            class="spotify-slider w-full"
+          />
         </div>
       </div>
+
     </div>
   </div>
 
+  <!-- Audio Element Tersembunyi -->
+  <audio id="audioPlayer" preload="none"></audio>
+
   <script>
-    // =========================================================================
-    // STATE MANAGEMENT & CONSTANTS
-    // =========================================================================
-    const SPOTIDOWN_ENDPOINT = "https://spotidown.org/wp-json/test-spotify-downloader/v1/download";
-    const STORAGE_FAV_KEY = "spotistream_favorites_v1";
-    const STORAGE_BACKEND_KEY = "spotistream_backend_url";
+    /**
+     * ============================================================================
+     * KONFIGURASI & STATE APLIKASI SPOTIFY WEB PLAYER (Rafa Official Edition)
+     * ============================================================================
+     */
+    const NEXADEV_PLAY_API = "https://api.nexadev.my.id/api/spotifyplay?q=";
+    const FAVORITES_STORAGE_KEY = "spotify_rapa_favorites";
 
-    let state = {
-      tracks: [],
-      favorites: JSON.parse(localStorage.getItem(STORAGE_FAV_KEY) || "[]"),
-      currentTrack: null,
-      queue: [],
-      queueIndex: -1,
-      isPlaying: false,
-      isShuffle: false,
-      isRepeat: false,
-      activeTab: "search",
-      customBackend: localStorage.getItem(STORAGE_BACKEND_KEY) || ""
-    };
+    const DEFAULT_TRACKS = [
+      {
+        id: "5ljSDO6UpH02bQllrMR4Al",
+        title: "Karena Kamu",
+        artist: "Geisha",
+        album: "Meraih Bintang",
+        duration: "3:54",
+        year: 2011,
+        cover: "https://i.scdn.co/image/ab67616d0000b273e01598c7b6925cc318e29bcf",
+        spotify_url: "https://open.spotify.com/track/5ljSDO6UpH02bQllrMR4Al"
+      },
+      {
+        id: "7qiZfU4dY1lWllzX7mPBI3",
+        title: "Komang",
+        artist: "Raim Laode",
+        album: "Komang",
+        duration: "3:42",
+        year: 2022,
+        cover: "https://i.scdn.co/image/ab67616d0000b273073880025a345f4a6f4d8e4e",
+        spotify_url: "https://open.spotify.com/search/Komang%20Raim%20Laode"
+      },
+      {
+        id: "4cOdK2wGLETKBW3PvgPWqT",
+        title: "Sial",
+        artist: "Mahalini",
+        album: "fábula",
+        duration: "4:03",
+        year: 2023,
+        cover: "https://i.scdn.co/image/ab67616d0000b273c3c9f7e0c5b6e2f2b1e3c4a1",
+        spotify_url: "https://open.spotify.com/search/Sial%20Mahalini"
+      },
+      {
+        id: "3n3Ppam7vgaVa1iaRUc9Lp",
+        title: "Hati-Hati di Jalan",
+        artist: "Tulus",
+        album: "Manusia",
+        duration: "4:02",
+        year: 2022,
+        cover: "https://i.scdn.co/image/ab67616d0000b27371d62ea7ea8a5be92d3c1f62",
+        spotify_url: "https://open.spotify.com/search/Hati-Hati%20di%20Jalan%20Tulus"
+      },
+      {
+        id: "1zi7xx7UVEFkmKfv06H8x0",
+        title: "Lean On",
+        artist: "Major Lazer, DJ Snake, MØ",
+        album: "Peace Is The Mission",
+        duration: "2:56",
+        year: 2015,
+        cover: "https://i.scdn.co/image/ab67616d0000b273c027ad28821777b00dcaa888",
+        spotify_url: "https://open.spotify.com/search/Lean%20On%20Major%20Lazer"
+      },
+      {
+        id: "0VjIjW4GlUZAMYd2vXMi3b",
+        title: "Blinding Lights",
+        artist: "The Weeknd",
+        album: "After Hours",
+        duration: "3:20",
+        year: 2020,
+        cover: "https://i.scdn.co/image/ab67616d0000b2738863bc11d2aa12b54f5aeb36",
+        spotify_url: "https://open.spotify.com/track/0VjIjW4GlUZAMYd2vXMi3b"
+      }
+    ];
 
-    const audio = document.getElementById("audioPlayer");
-    let searchDebounceTimer = null;
+    let currentTracks = [...DEFAULT_TRACKS];
+    let favoriteTracks = loadFavoritesFromStorage();
+    let currentView = "explore";
+    let heroTrack = DEFAULT_TRACKS[0];
+    let currentPlayingTrack = DEFAULT_TRACKS[0];
+    let activeTrackTitle = "";
+    let isLoadingAudio = false;
+    let playRequestId = 0;
+    let liveSearchDebounce = null;
 
-    // =========================================================================
-    // INITIALIZATION
-    // =========================================================================
-    window.addEventListener("DOMContentLoaded", () => {
-      document.getElementById("customBackendInput").value = state.customBackend;
-      updateFavoritesUI();
-      setupAudioEvents();
-      setupSearchInput();
+    const mp3Cache = new Map();
 
-      // Default initial search matching snippet.js example ("lean on")
-      performSearch("Lean On");
-    });
+    // DOM References
+    const audioPlayer = document.getElementById("audioPlayer");
+    const searchForm = document.getElementById("searchForm");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const trackListEl = document.getElementById("trackList");
+    const loadingSkeleton = document.getElementById("loadingSkeleton");
+    const sourceBadge = document.getElementById("sourceBadge");
+    const searchStatusText = document.getElementById("searchStatusText");
+    const sectionHeading = document.getElementById("sectionHeading");
 
-    function setupSearchInput() {
-      const input = document.getElementById("searchInput");
-      const clearBtn = document.getElementById("clearSearchBtn");
+    const playerCover = document.getElementById("playerCover");
+    const playerTitle = document.getElementById("playerTitle");
+    const playerArtist = document.getElementById("playerArtist");
+    const playerMeta = document.getElementById("playerMeta");
+    const audioLoadingOverlay = document.getElementById("audioLoadingOverlay");
+    const equalizerAnim = document.getElementById("equalizerAnim");
+    const iconPlay = document.getElementById("iconPlay");
+    const iconPause = document.getElementById("iconPause");
+    const progressBar = document.getElementById("progressBar");
+    const currentTimeLabel = document.getElementById("currentTimeLabel");
+    const totalDurationLabel = document.getElementById("totalDurationLabel");
+    const volumeSlider = document.getElementById("volumeSlider");
 
-      input.addEventListener("input", (e) => {
-        const val = e.target.value.trim();
-        clearBtn.classList.toggle("hidden", val.length === 0);
-
-        clearTimeout(searchDebounceTimer);
-        if (!val) return;
-        searchDebounceTimer = setTimeout(() => {
-          triggerSearch();
-        }, 550);
-      });
-
-      input.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
-          clearTimeout(searchDebounceTimer);
-          triggerSearch();
-        }
-      });
+    /**
+     * ============================================================================
+     * MANAJEMEN LAGU FAVORIT (localStorage)
+     * ============================================================================
+     */
+    function loadFavoritesFromStorage() {
+      try {
+        const raw = localStorage.getItem(FAVORITES_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
     }
 
-    // =========================================================================
-    // NAVIGATION TABS
-    // =========================================================================
-    function switchTab(tabName) {
-      state.activeTab = tabName;
+    function saveFavoritesToStorage() {
+      try {
+        localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(favoriteTracks));
+      } catch (err) {
+        console.warn("Gagal menyimpan favorit:", err);
+      }
+      updateFavoriteCounters();
+    }
 
-      ["search", "favorites", "downloader"].forEach((t) => {
-        const section = document.getElementById(`tab-${t}`);
-        const desktopBtn = document.getElementById(`nav-${t}`);
-        const mobileBtn = document.getElementById(`mnav-${t}`);
+    function getTrackKey(track) {
+      if (!track) return "";
+      return `${(track.title || "").trim().toLowerCase()}|${(track.artist || "").trim().toLowerCase()}`;
+    }
 
-        if (t === tabName) {
-          section.classList.remove("hidden");
-          section.classList.add("flex");
-          if (desktopBtn) {
-            desktopBtn.classList.add("bg-spotify-highlight", "text-white");
-            desktopBtn.classList.remove("text-spotify-subdued");
-          }
-          if (mobileBtn) {
-            mobileBtn.classList.add("bg-spotify-green", "text-black");
-            mobileBtn.classList.remove("text-spotify-subdued");
-          }
+    function isTrackFavorite(track) {
+      const key = getTrackKey(track);
+      if (!key) return false;
+      return favoriteTracks.some((fav) => getTrackKey(fav) === key);
+    }
+
+    function toggleFavoriteTrack(track, btnEl = null) {
+      if (!track || !track.title) return;
+      const key = getTrackKey(track);
+      const existingIndex = favoriteTracks.findIndex((fav) => getTrackKey(fav) === key);
+
+      if (existingIndex !== -1) {
+        favoriteTracks.splice(existingIndex, 1);
+        showToast(`Dihapus dari Favorit: ${track.title}`);
+      } else {
+        favoriteTracks.unshift({
+          id: track.id || Date.now().toString(),
+          title: track.title,
+          artist: track.artist || "Unknown Artist",
+          album: track.album || "Single",
+          duration: track.duration || "3:30",
+          year: track.year || "",
+          cover: track.cover || "",
+          spotify_url: track.spotify_url || `https://open.spotify.com/search/${encodeURIComponent(track.title)}`
+        });
+        showToast(`Ditambahkan ke Favorit: ${track.title} ❤️`);
+      }
+
+      if (btnEl) {
+        btnEl.classList.remove("heart-pop");
+        void btnEl.offsetWidth;
+        btnEl.classList.add("heart-pop");
+      }
+
+      saveFavoritesToStorage();
+      syncHeroAndPlayerFavButtons();
+
+      if (currentView === "favorites") {
+        renderTrackList(favoriteTracks);
+      } else {
+        renderTrackList(currentTracks);
+      }
+    }
+
+    function toggleHeroFavorite() {
+      toggleFavoriteTrack(heroTrack, document.getElementById("heroFavIcon"));
+    }
+
+    function toggleCurrentPlayingFavorite() {
+      toggleFavoriteTrack(currentPlayingTrack, document.getElementById("playerFavIcon"));
+    }
+
+    function updateFavoriteCounters() {
+      const count = favoriteTracks.length;
+      const topBadge = document.getElementById("topFavCount");
+      if (topBadge) topBadge.textContent = count;
+    }
+
+    function syncHeroAndPlayerFavButtons() {
+      const heroFavIcon = document.getElementById("heroFavIcon");
+      const heroFavText = document.getElementById("heroFavText");
+      const isHeroFav = isTrackFavorite(heroTrack);
+      if (heroFavIcon && heroFavText) {
+        if (isHeroFav) {
+          heroFavIcon.setAttribute("fill", "currentColor");
+          heroFavIcon.classList.remove("text-slate-300");
+          heroFavIcon.classList.add("text-rose-500");
+          heroFavText.textContent = "Tersimpan";
         } else {
-          section.classList.add("hidden");
-          section.classList.remove("flex");
-          if (desktopBtn) {
-            desktopBtn.classList.remove("bg-spotify-highlight", "text-white");
-            desktopBtn.classList.add("text-spotify-subdued");
-          }
-          if (mobileBtn) {
-            mobileBtn.classList.remove("bg-spotify-green", "text-black");
-            mobileBtn.classList.add("text-spotify-subdued");
-          }
+          heroFavIcon.setAttribute("fill", "none");
+          heroFavIcon.classList.remove("text-rose-500");
+          heroFavIcon.classList.add("text-slate-300");
+          heroFavText.textContent = "Favorit";
         }
-      });
+      }
 
-      if (tabName === "favorites") {
-        renderFavoritesPage();
+      const playerFavIcon = document.getElementById("playerFavIcon");
+      const isPlayerFav = isTrackFavorite(currentPlayingTrack);
+      if (playerFavIcon) {
+        if (isPlayerFav) {
+          playerFavIcon.setAttribute("fill", "currentColor");
+          playerFavIcon.classList.remove("text-slate-400");
+          playerFavIcon.classList.add("text-rose-500");
+        } else {
+          playerFavIcon.setAttribute("fill", "none");
+          playerFavIcon.classList.remove("text-rose-500");
+          playerFavIcon.classList.add("text-slate-400");
+        }
       }
     }
 
-    // =========================================================================
-    // SEARCH ENGINE (Mirrors snippet.js searchScrape + Seamless Browser Audio)
-    // =========================================================================
-    function quickSearch(query) {
-      const input = document.getElementById("searchInput");
-      input.value = query;
-      document.getElementById("clearSearchBtn").classList.remove("hidden");
-      switchTab("search");
-      performSearch(query);
-    }
+    function switchView(view) {
+      currentView = view;
+      const tabExploreBtn = document.getElementById("tabExploreBtn");
+      const tabFavBtn = document.getElementById("tabFavBtn");
 
-    function clearSearch() {
-      const input = document.getElementById("searchInput");
-      input.value = "";
-      document.getElementById("clearSearchBtn").classList.add("hidden");
-      input.focus();
-    }
+      if (view === "favorites") {
+        tabExploreBtn?.classList.remove("rafa-tab-active");
+        tabFavBtn?.classList.add("rafa-tab-active");
 
-    function triggerSearch() {
-      const val = document.getElementById("searchInput").value.trim();
-      if (!val) {
-        showToast("Masukkan judul lagu atau URL Spotify", "info");
-        return;
+        sectionHeading.textContent = `❤️ Lagu Favorit Tersimpan (${favoriteTracks.length})`;
+        searchStatusText.textContent = "Daftar lagu favoritmu tersimpan otomatis di browser ini.";
+        sourceBadge.textContent = "Liked Songs";
+        renderTrackList(favoriteTracks);
+      } else {
+        tabFavBtn?.classList.remove("rafa-tab-active");
+        tabExploreBtn?.classList.add("rafa-tab-active");
+
+        const q = searchInput.value.trim();
+        sectionHeading.textContent = q ? `Hasil pencarian untuk "${q}"` : "Hasil Pencarian & Rekomendasi";
+        searchStatusText.textContent = "Klik Play untuk memutar via NexaDev API, ♥ untuk Favorit, atau ⬇️ untuk Download MP3.";
+        sourceBadge.textContent = q ? "Search Results" : "Rekomendasi";
+        renderTrackList(currentTracks);
       }
-
-      // If user pasted a Spotify URL directly into search bar, switch to URL downloader
-      if (isValidSpotifyUrl(val)) {
-        switchTab("downloader");
-        document.getElementById("directUrlInput").value = val;
-        handleDirectUrlSubmit();
-        return;
-      }
-
-      switchTab("search");
-      performSearch(val);
     }
 
-    async function performSearch(query) {
-      const statusArea = document.getElementById("searchStatusArea");
-      const resultsContainer = document.getElementById("resultsContainer");
-      const statusText = document.getElementById("searchStatusText");
+    let toastTimer = null;
+    function showToast(message, isError = false) {
+      const toastBox = document.getElementById("toastBox");
+      const toastIcon = document.getElementById("toastIcon");
+      const toastMessage = document.getElementById("toastMessage");
 
-      statusArea.classList.remove("hidden");
-      resultsContainer.classList.add("opacity-40");
-      statusText.textContent = `Mencari "${query}"...`;
+      toastMessage.textContent = message;
+      toastIcon.className = `w-2.5 h-2.5 rounded-full shrink-0 ${isError ? "bg-rose-500" : "bg-[#1ed760]"}`;
+      toastBox.classList.remove("hidden");
+      toastBox.classList.add("flex");
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastBox.classList.add("hidden");
+        toastBox.classList.remove("flex");
+      }, 3500);
+    }
+
+    function formatSeconds(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? "0" : ""}${s}`;
+    }
+
+    /**
+     * ============================================================================
+     * PENCARIAN LAGU (Adaptasi snippet.js + Fallback Katalog Publik & NexaDev)
+     * ============================================================================
+     */
+    async function trySpotifyPathfinderSearch(query) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 3000);
 
       try {
-        let items = [];
+        const tokenRes = await fetch("https://open.spotify.com/get_access_token?reason=transport&productType=web-player", {
+          signal: controller.signal
+        });
+        if (!tokenRes.ok) throw new Error("Token blocked");
+        const tokenData = await tokenRes.json();
+        const accessToken = tokenData?.accessToken;
+        if (!accessToken) throw new Error("No accessToken");
 
-        // 1. Try custom local Node.js backend if configured
-        if (state.customBackend) {
-          try {
-            const res = await fetch(`${state.customBackend.replace(/\/$/, "")}/api/search?q=${encodeURIComponent(query)}`);
-            const data = await res.json();
-            if (data && data.ok && Array.isArray(data.items) && data.items.length > 0) {
-              items = data.items.map((it, idx) => ({
-                id: it.id || `sp-${idx}-${Date.now()}`,
-                name: it.name,
-                artists: Array.isArray(it.artists) ? it.artists : [it.artists || "Spotify Artist"],
-                album: it.album || "Spotify Track",
-                cover: it.cover || `https://placehold.co/300x300/181818/1DB954?text=${encodeURIComponent(it.name.slice(0, 12))}`,
-                url: it.url || `https://open.spotify.com/track/${it.id || ""}`,
-                durationMs: 180000,
-                audioUrl: null // Resolved on play/download via spotidown or fallback
-              }));
-              document.getElementById("engineStatusPill").textContent = "Node Backend";
-            }
-          } catch (_) {}
+        const variables = {
+          searchTerm: query,
+          offset: 0,
+          limit: 6,
+          numberOfTopResults: 6,
+          includeAudiobooks: false,
+          includeArtistHasConcertsField: false,
+          includePreReleases: false,
+          includeLocalConcertsField: false
+        };
+        const extensions = {
+          persistedQuery: {
+            version: 1,
+            sha256Hash: "fcad5a3e0d5af727fb76966f06971c19cfa2275e6ff7671196753e008611873c"
+          }
+        };
+        const url = `https://api-partner.spotify.com/pathfinder/v1/query?operationName=searchDesktop&variables=${encodeURIComponent(JSON.stringify(variables))}&extensions=${encodeURIComponent(JSON.stringify(extensions))}`;
+
+        const pfRes = await fetch(url, {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            "app-platform": "WebPlayer"
+          },
+          signal: controller.signal
+        });
+
+        if (!pfRes.ok) throw new Error("Pathfinder failed");
+        const payload = await pfRes.json();
+        const itemsV2 = payload?.data?.searchV2?.tracksV2?.items || [];
+
+        const mapped = itemsV2.map((entry) => {
+          const d = entry?.item?.data || {};
+          const uri = d.uri || "";
+          const id = uri.split(":").pop() || "";
+          const artists = (d.artists?.items || []).map((a) => a?.profile?.name).filter(Boolean).join(", ");
+          const sources = d.albumOfTrack?.coverArt?.sources || [];
+          const cover = sources[0]?.url || "";
+          const ms = d.duration?.totalMilliseconds || 0;
+          return {
+            id,
+            title: d.name || query,
+            artist: artists || "Unknown Artist",
+            album: d.albumOfTrack?.name || "Single",
+            duration: ms ? formatSeconds(ms / 1000) : "3:30",
+            year: "",
+            cover,
+            spotify_url: id ? `https://open.spotify.com/track/${id}` : `https://open.spotify.com/search/${encodeURIComponent(query)}`
+          };
+        }).filter((t) => t.title);
+
+        clearTimeout(timeout);
+        if (mapped.length > 0) {
+          return { source: "Spotify Pathfinder", tracks: mapped };
         }
+      } catch (_) {
+        clearTimeout(timeout);
+      }
+      return null;
+    }
 
-        // 2. Reliable CORS-free Music Search + Playable High-Quality Stream Engine
-        if (items.length === 0) {
-          const itunesUrl = `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&media=music&entity=song&limit=10`;
-          const res = await fetch(itunesUrl);
-          const data = await res.json();
+    async function searchSongs(query) {
+      const cleanQuery = query.trim();
+      if (!cleanQuery) return;
 
-          if (data && Array.isArray(data.results) && data.results.length > 0) {
-            items = data.results.map((track) => {
-              const highResCover = (track.artworkUrl100 || "").replace("100x100bb", "600x600bb");
-              const pseudoSpotifyId = btoa(String(track.trackId)).replace(/[^a-zA-Z0-9]/g, "").slice(0, 22);
-              return {
-                id: String(track.trackId),
-                name: track.trackName,
-                artists: [track.artistName],
-                album: track.collectionName || "Single",
-                cover: highResCover || "https://placehold.co/300x300/181818/1DB954?text=Track",
-                url: `https://open.spotify.com/track/${pseudoSpotifyId}`,
-                durationMs: track.trackTimeMillis || 30000,
-                audioUrl: track.previewUrl || null
-              };
+      if (currentView !== "explore") {
+        switchView("explore");
+      }
+
+      loadingSkeleton.classList.remove("hidden");
+      trackListEl.innerHTML = "";
+      sectionHeading.textContent = `Hasil pencarian untuk "${cleanQuery}"`;
+      searchStatusText.textContent = "Mencari lagu...";
+      sourceBadge.textContent = "Searching...";
+
+      const results = [];
+      const seenKeys = new Set();
+
+      const addUniqueTrack = (track) => {
+        if (!track || !track.title) return;
+        const key = getTrackKey(track);
+        if (seenKeys.has(key)) return;
+        seenKeys.add(key);
+        results.push(track);
+      };
+
+      // 1. Coba Pathfinder Spotify
+      const pathfinderData = await trySpotifyPathfinderSearch(cleanQuery);
+      if (pathfinderData && pathfinderData.tracks.length > 0) {
+        pathfinderData.tracks.forEach(addUniqueTrack);
+        sourceBadge.textContent = "Spotify Pathfinder";
+      }
+
+      // 2. Ambil kecocokan utama dari API NexaDev
+      try {
+        const nexaRes = await fetch(`${NEXADEV_PLAY_API}${encodeURIComponent(cleanQuery)}`);
+        if (nexaRes.ok) {
+          const nexaJson = await nexaRes.json();
+          if (nexaJson && nexaJson.status && nexaJson.data) {
+            const d = nexaJson.data;
+            const resolved = {
+              id: (d.spotify_url || "").split("/").pop() || Date.now().toString(),
+              title: d.title || cleanQuery,
+              artist: d.artist || "Artis",
+              album: d.album || "Spotify Track",
+              duration: d.duration || "3:45",
+              year: d.year || "",
+              cover: d.cover || "",
+              spotify_url: d.spotify_url || `https://open.spotify.com/search/${encodeURIComponent(cleanQuery)}`,
+              mp3_url: d.mp3_url || ""
+            };
+            if (d.mp3_url) mp3Cache.set(getTrackKey(resolved), d.mp3_url);
+            addUniqueTrack(resolved);
+            if (sourceBadge.textContent === "Searching...") {
+              sourceBadge.textContent = "Spotify x NexaDev";
+            }
+          }
+        }
+      } catch (err) {
+        console.warn("NexaDev search warning:", err);
+      }
+
+      // 3. Lengkapi daftar dengan katalog publik bebas-CORS
+      try {
+        const catalogRes = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(cleanQuery)}&entity=song&limit=6`);
+        if (catalogRes.ok) {
+          const catalogJson = await catalogRes.json();
+          if (Array.isArray(catalogJson.results)) {
+            catalogJson.results.forEach((item) => {
+              const highResCover = (item.artworkUrl100 || "").replace("100x100bb", "300x300bb");
+              const durSec = item.trackTimeMillis ? Math.round(item.trackTimeMillis / 1000) : 0;
+              const year = item.releaseDate ? new Date(item.releaseDate).getFullYear() : "";
+              addUniqueTrack({
+                id: String(item.trackId || Math.random()),
+                title: item.trackName,
+                artist: item.artistName,
+                album: item.collectionName || "Single",
+                duration: durSec ? formatSeconds(durSec) : "3:30",
+                year: year || "",
+                cover: highResCover,
+                spotify_url: `https://open.spotify.com/search/${encodeURIComponent(`${item.trackName} ${item.artistName}`)}`
+              });
             });
           }
         }
-
-        state.tracks = items;
-        renderSearchResults(items, query);
       } catch (err) {
-        console.error(err);
-        showToast("Gagal memuat hasil pencarian. Periksa koneksi internet.", "error");
-      } finally {
-        statusArea.classList.add("hidden");
-        resultsContainer.classList.remove("opacity-40");
+        console.warn("Catalog fallback warning:", err);
       }
-    }
 
-    function renderSearchResults(items, query) {
-      const topMatchCard = document.getElementById("topMatchCard");
-      const trackListRows = document.getElementById("trackListRows");
-      const countLabel = document.getElementById("resultCountLabel");
+      loadingSkeleton.classList.add("hidden");
 
-      countLabel.textContent = `${items.length} lagu ditemukan`;
-
-      if (!items || items.length === 0) {
-        topMatchCard.innerHTML = `<p class="text-sm text-spotify-subdued">Tidak ada hasil untuk "${escapeHtml(query)}".</p>`;
-        trackListRows.innerHTML = "";
+      if (results.length === 0) {
+        searchStatusText.textContent = `Tidak ditemukan hasil untuk "${cleanQuery}". Coba kata kunci lain.`;
+        sourceBadge.textContent = "0 Hasil";
+        trackListEl.innerHTML = `
+          <div class="rafa-card rounded-2xl p-8 text-center">
+            <p class="text-base font-bold text-white">Lagu tidak ditemukan</p>
+            <p class="text-sm text-slate-400 mt-1">Coba cari dengan judul lagu atau nama penyanyi yang lebih spesifik.</p>
+          </div>
+        `;
         return;
       }
 
-      const top = items[0];
-      const topIsFav = isFavorite(top.id);
-      const topIsPlaying = state.currentTrack && state.currentTrack.id === top.id && state.isPlaying;
-
-      // Render Top Match Hero Card
-      topMatchCard.onclick = (e) => {
-        if (e.target.closest("button")) return;
-        playTrackFromList(items, 0);
-      };
-
-      topMatchCard.innerHTML = `
-        <div class="flex flex-col gap-4">
-          <div class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-xl overflow-hidden shadow-2xl">
-            <img src="${top.cover}" onerror="this.src='https://placehold.co/300x300/181818/1DB954?text=Music'" alt="${escapeHtml(top.name)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-          </div>
-
-          <div class="min-w-0">
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-spotify-green/20 text-spotify-green text-[11px] font-bold uppercase tracking-wider mb-1.5">Lagu Teratas</span>
-            <h3 class="text-2xl font-extrabold text-white truncate">${escapeHtml(top.name)}</h3>
-            <p class="text-sm text-spotify-subdued truncate mt-0.5">${escapeHtml(top.artists.join(", "))}</p>
-          </div>
-
-          <div class="flex items-center justify-between pt-2 border-t border-white/10">
-            <div class="flex items-center gap-2">
-              <button onclick="toggleFavoriteById('${top.id}')" title="Favorit" class="p-2.5 rounded-full bg-white/5 hover:bg-white/15 transition ${topIsFav ? 'text-spotify-green' : 'text-spotify-subdued hover:text-white'}">
-                <svg class="w-5 h-5" fill="${topIsFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                </svg>
-              </button>
-
-              <button id="dl-btn-top-${top.id}" onclick="downloadTrackById('${top.id}', this)" title="Download Lagu" class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition">
-                <svg class="w-4 h-4 text-spotify-green" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line>
-                </svg>
-                Download
-              </button>
-            </div>
-
-            <button onclick="playTrackFromList(state.tracks, 0)" class="w-12 h-12 rounded-full bg-spotify-green hover:bg-spotify-greenHover hover:scale-105 active:scale-95 text-black flex items-center justify-center shadow-xl shadow-spotify-green/30 transition">
-              ${topIsPlaying
-                ? `<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>`
-                : `<svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`
-              }
-            </button>
-          </div>
-        </div>
-      `;
-
-      // Render Track Rows
-      trackListRows.innerHTML = items.map((track, idx) => createTrackRowHTML(track, idx, "search")).join("");
-    }
-
-    function createTrackRowHTML(track, idx, listType) {
-      const isCurrent = state.currentTrack && state.currentTrack.id === track.id;
-      const isFav = isFavorite(track.id);
-      const durationStr = formatDuration(track.durationMs || 30000);
-
-      return `
-        <div
-          onclick="handleRowClick(event, '${listType}', ${idx})"
-          class="group flex items-center justify-between gap-3 p-2.5 rounded-xl cursor-pointer transition ${isCurrent ? 'bg-spotify-highlight border border-spotify-green/30' : 'hover:bg-spotify-elevated border border-transparent'}"
-        >
-          <!-- Left: Cover + Title + Artist -->
-          <div class="flex items-center gap-3 min-w-0 flex-1">
-            <div class="relative w-12 h-12 rounded-lg overflow-hidden bg-black shrink-0">
-              <img src="${track.cover}" onerror="this.src='https://placehold.co/120x120/181818/1DB954?text=Music'" alt="${escapeHtml(track.name)}" class="w-full h-full object-cover" />
-              <div class="absolute inset-0 bg-black/55 flex items-center justify-center ${isCurrent ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'} transition">
-                ${isCurrent && state.isPlaying
-                  ? `<div class="flex items-end gap-0.5 h-4"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></div>`
-                  : `<svg class="w-5 h-5 text-spotify-green ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`
-                }
-              </div>
-            </div>
-
-            <div class="min-w-0 flex-1">
-              <p class="text-sm font-semibold truncate ${isCurrent ? 'text-spotify-green' : 'text-white'}">${escapeHtml(track.name)}</p>
-              <p class="text-xs text-spotify-subdued truncate">${escapeHtml(track.artists.join(", "))} • <span class="text-white/40">${escapeHtml(track.album || "Track")}</span></p>
-            </div>
-          </div>
-
-          <!-- Right: Favorite, Download, Duration -->
-          <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-            <button
-              onclick="toggleFavoriteById('${track.id}')"
-              title="${isFav ? 'Hapus dari Favorit' : 'Simpan ke Favorit'}"
-              class="p-2 rounded-full hover:bg-white/10 transition ${isFav ? 'text-spotify-green' : 'text-spotify-subdued hover:text-white'}"
-            >
-              <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-              </svg>
-            </button>
-
-            <button
-              onclick="downloadTrackById('${track.id}', this)"
-              title="Download MP3/M4A"
-              class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/5 hover:bg-spotify-green text-white hover:text-black text-xs font-semibold transition"
-            >
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span class="hidden sm:inline">Unduh</span>
-            </button>
-
-            <span class="hidden md:inline text-xs text-spotify-subdued w-10 text-right tabular-nums">${durationStr}</span>
-          </div>
-        </div>
-      `;
-    }
-
-    function handleRowClick(event, listType, idx) {
-      if (event.target.closest("button")) return;
-      const sourceList = listType === "favorites" ? state.favorites : state.tracks;
-      playTrackFromList(sourceList, idx);
-    }
-
-    // =========================================================================
-    // AUDIO PLAYER ENGINE (Click to Play Immediately + Controls)
-    // =========================================================================
-    async function playTrackFromList(list, index) {
-      if (!list || !list[index]) return;
-      state.queue = [...list];
-      state.queueIndex = index;
-      await loadAndPlayTrack(state.queue[index]);
-    }
-
-    async function loadAndPlayTrack(track) {
-      state.currentTrack = track;
-      updatePlayerUI();
-
-      // Re-render lists so active playing highlight updates immediately
-      if (state.activeTab === "search") {
-        renderSearchResults(state.tracks, document.getElementById("searchInput").value);
-      } else if (state.activeTab === "favorites") {
-        renderFavoritesPage();
+      currentTracks = results;
+      searchStatusText.textContent = `Menampilkan ${results.length} lagu • Klik Play untuk memutar otomatis dari API NexaDev`;
+      if (sourceBadge.textContent === "Searching...") {
+        sourceBadge.textContent = "Spotify Search";
       }
 
-      showToast(`Memutar: ${track.name} — ${track.artists[0]}`, "play");
-
-      try {
-        let playableSrc = track.audioUrl;
-
-        // If no preview URL yet (e.g., from Spotify URL or custom backend), resolve via dlScrape logic
-        if (!playableSrc && track.url) {
-          const scraped = await dlScrapeBrowser(track.url);
-          if (scraped.ok && scraped.downloadUrl) {
-            playableSrc = scraped.downloadUrl;
-            track.audioUrl = playableSrc;
-          }
-        }
-
-        if (!playableSrc) {
-          showToast("Stream audio tidak tersedia untuk lagu ini.", "error");
-          return;
-        }
-
-        audio.src = playableSrc;
-        await audio.play();
-        state.isPlaying = true;
-        updatePlayerUI();
-      } catch (err) {
-        console.error("Playback error:", err);
-        showToast("Gagal memutar audio. Coba klik tombol Play lagi.", "error");
-      }
+      updateHeroBanner(results[0], "Hasil Teratas");
+      renderTrackList(results);
     }
 
-    function togglePlayPause() {
-      if (!state.currentTrack) {
-        if (state.tracks.length > 0) {
-          playTrackFromList(state.tracks, 0);
-        }
-        return;
-      }
-
-      if (audio.paused) {
-        audio.play().then(() => {
-          state.isPlaying = true;
-          updatePlayerUI();
-        });
-      } else {
-        audio.pause();
-        state.isPlaying = false;
-        updatePlayerUI();
-      }
-    }
-
-    function playNext() {
-      if (!state.queue.length) return;
-      let nextIdx;
-      if (state.isShuffle) {
-        nextIdx = Math.floor(Math.random() * state.queue.length);
-      } else {
-        nextIdx = (state.queueIndex + 1) % state.queue.length;
-      }
-      state.queueIndex = nextIdx;
-      loadAndPlayTrack(state.queue[nextIdx]);
-    }
-
-    function playPrev() {
-      if (!state.queue.length) return;
-      if (audio.currentTime > 3) {
-        audio.currentTime = 0;
-        return;
-      }
-      const prevIdx = (state.queueIndex - 1 + state.queue.length) % state.queue.length;
-      state.queueIndex = prevIdx;
-      loadAndPlayTrack(state.queue[prevIdx]);
-    }
-
-    function toggleShuffle() {
-      state.isShuffle = !state.isShuffle;
-      const btn = document.getElementById("shuffleBtn");
-      btn.classList.toggle("text-spotify-green", state.isShuffle);
-      btn.classList.toggle("text-spotify-subdued", !state.isShuffle);
-      showToast(state.isShuffle ? "Mode Acak Aktif" : "Mode Acak Nonaktif", "info");
-    }
-
-    function toggleRepeat() {
-      state.isRepeat = !state.isRepeat;
-      audio.loop = state.isRepeat;
-      const btn = document.getElementById("repeatBtn");
-      btn.classList.toggle("text-spotify-green", state.isRepeat);
-      btn.classList.toggle("text-spotify-subdued", !state.isRepeat);
-      showToast(state.isRepeat ? "Mengulang Lagu Ini" : "Ulangi Nonaktif", "info");
-    }
-
-    function setupAudioEvents() {
-      const seekSlider = document.getElementById("seekSlider");
-      const seekFill = document.getElementById("seekFill");
-      const currentLabel = document.getElementById("currentTimeLabel");
-      const totalLabel = document.getElementById("totalTimeLabel");
-      const volumeSlider = document.getElementById("volumeSlider");
-      const volumeFill = document.getElementById("volumeFill");
-
-      audio.volume = 0.85;
-
-      audio.addEventListener("timeupdate", () => {
-        if (!audio.duration || isNaN(audio.duration)) return;
-        const pct = (audio.currentTime / audio.duration) * 100;
-        seekSlider.value = pct;
-        seekFill.style.width = `${pct}%`;
-        currentLabel.textContent = formatSeconds(audio.currentTime);
-        totalLabel.textContent = formatSeconds(audio.duration);
-      });
-
-      audio.addEventListener("ended", () => {
-        if (!state.isRepeat) {
-          playNext();
-        }
-      });
-
-      audio.addEventListener("play", () => {
-        state.isPlaying = true;
-        updatePlayerUI();
-      });
-
-      audio.addEventListener("pause", () => {
-        state.isPlaying = false;
-        updatePlayerUI();
-      });
-
-      seekSlider.addEventListener("input", (e) => {
-        if (!audio.duration || isNaN(audio.duration)) return;
-        const pct = parseFloat(e.target.value);
-        seekFill.style.width = `${pct}%`;
-        audio.currentTime = (pct / 100) * audio.duration;
-      });
-
-      volumeSlider.addEventListener("input", (e) => {
-        const vol = parseFloat(e.target.value);
-        audio.volume = vol;
-        audio.muted = vol === 0;
-        volumeFill.style.width = `${vol * 100}%`;
-        updateVolumeIcon();
-      });
-    }
-
-    function toggleMute() {
-      audio.muted = !audio.muted;
-      updateVolumeIcon();
-    }
-
-    function updateVolumeIcon() {
-      const high = document.getElementById("volHighIcon");
-      const mute = document.getElementById("volMuteIcon");
-      const isMuted = audio.muted || audio.volume === 0;
-      high.classList.toggle("hidden", isMuted);
-      mute.classList.toggle("hidden", !isMuted);
-    }
-
-    function updatePlayerUI() {
-      const track = state.currentTrack;
-      const playIcon = document.getElementById("playIcon");
-      const pauseIcon = document.getElementById("pauseIcon");
-      const eq = document.getElementById("playerEqualizer");
-
-      playIcon.classList.toggle("hidden", state.isPlaying);
-      pauseIcon.classList.toggle("hidden", !state.isPlaying);
-
-      if (track) {
-        document.getElementById("playerCover").src = track.cover;
-        document.getElementById("playerTitle").textContent = track.name;
-        document.getElementById("playerArtist").textContent = track.artists.join(", ");
-
-        eq.classList.remove("hidden");
-        eq.classList.toggle("paused", !state.isPlaying);
-
-        const isFav = isFavorite(track.id);
-        const favBtn = document.getElementById("playerFavBtn");
-        const favIcon = document.getElementById("playerFavIcon");
-        favBtn.classList.toggle("text-spotify-green", isFav);
-        favBtn.classList.toggle("text-spotify-subdued", !isFav);
-        favIcon.setAttribute("fill", isFav ? "currentColor" : "none");
-      }
-    }
-
-    // =========================================================================
-    // DOWNLOAD ENGINE (Matches snippet.js dlScrape + Direct Browser File Save)
-    // =========================================================================
-    function isValidSpotifyUrl(value) {
-      if (typeof value !== "string") return false;
-      try {
-        const parsed = new URL(value.trim());
-        return parsed.hostname.endsWith("spotify.com") || parsed.hostname === "open.spotify.com";
-      } catch (_) {
-        return false;
-      }
-    }
-
-    async function dlScrapeBrowser(spotifyUrl) {
-      // 1. Try local Node.js backend if user configured one
-      if (state.customBackend) {
-        try {
-          const res = await fetch(`${state.customBackend.replace(/\/$/, "")}/api/download`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ spotify_url: spotifyUrl })
-          });
-          const data = await res.json();
-          if (data && data.ok && data.url) {
-            return { ok: true, downloadUrl: data.url, source: "Local Node Backend" };
-          }
-        } catch (_) {}
-      }
-
-      // 2. Try spotidown.org endpoint from snippet.js (direct + CORS proxy fallback)
-      const attempts = [
-        SPOTIDOWN_ENDPOINT,
-        `https://corsproxy.io/?${encodeURIComponent(SPOTIDOWN_ENDPOINT)}`
-      ];
-
-      for (const endpointUrl of attempts) {
-        try {
-          const response = await fetch(endpointUrl, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "Accept": "application/json, application/octet-stream, */*"
-            },
-            body: JSON.stringify({ spotify_url: spotifyUrl })
-          });
-
-          if (!response.ok) continue;
-
-          const contentType = response.headers.get("content-type") || "";
-          if (contentType.includes("audio/") || contentType.includes("application/octet-stream")) {
-            const blob = await response.blob();
-            const blobUrl = URL.createObjectURL(blob);
-            return { ok: true, downloadUrl: blobUrl, source: "spotidown.org (Binary)" };
-          }
-
-          const json = await response.json();
-          const candidate =
-            json?.url ||
-            json?.download_url ||
-            json?.downloadUrl ||
-            json?.data?.url ||
-            json?.data?.download_url ||
-            json?.result?.downloadUrl;
-
-          if (candidate) {
-            return { ok: true, downloadUrl: candidate, source: "spotidown.org" };
-          }
-        } catch (_) {
-          // Continue to fallback
-        }
-      }
-
-      return { ok: false, error: "Endpoint spotidown.org diblokir CORS browser atau sedang sibuk." };
-    }
-
-    function findTrackById(id) {
-      return (
-        state.tracks.find((t) => t.id === id) ||
-        state.favorites.find((t) => t.id === id) ||
-        (state.currentTrack && state.currentTrack.id === id ? state.currentTrack : null)
-      );
-    }
-
-    async function downloadTrackById(id, btnEl) {
-      const track = findTrackById(id);
+    function updateHeroBanner(track, badgeText = "Lagu Teratas") {
       if (!track) return;
-      await executeTrackDownload(track, btnEl);
+      heroTrack = track;
+      document.getElementById("heroBadge").textContent = badgeText;
+      document.getElementById("heroCover").src = track.cover || "https://placehold.co/300x300/121622/1ed760?text=Spotify";
+      document.getElementById("heroTitle").textContent = track.title;
+      document.getElementById("heroArtist").textContent = track.artist;
+      document.getElementById("heroAlbum").textContent = track.album || "Single";
+      document.getElementById("heroYear").textContent = track.year || "Spotify";
+      document.getElementById("heroDuration").textContent = track.duration || "3:30";
+      syncHeroAndPlayerFavButtons();
     }
 
-    async function downloadCurrentTrack() {
-      if (!state.currentTrack) {
-        showToast("Pilih lagu terlebih dahulu untuk diunduh", "info");
-        return;
-      }
-      const btn = document.getElementById("playerDownloadBtn");
-      await executeTrackDownload(state.currentTrack, btn);
+    function playHeroTrack() {
+      if (!heroTrack) return;
+      playTrackByTitle(`${heroTrack.title} ${heroTrack.artist}`, heroTrack);
     }
 
-    async function executeTrackDownload(track, btnEl) {
+    function downloadHeroTrack() {
+      if (!heroTrack) return;
+      downloadTrackMp3(heroTrack, document.getElementById("heroDownloadBtn"));
+    }
+
+    function downloadCurrentPlayingTrack() {
+      if (!currentPlayingTrack) return;
+      downloadTrackMp3(currentPlayingTrack, document.getElementById("playerDownloadBtn"));
+    }
+
+    /**
+     * ============================================================================
+     * DOWNLOAD MP3 DARI API NEXADEV
+     * ============================================================================
+     */
+    async function downloadTrackMp3(track, btnEl = null) {
+      if (!track || !track.title) return;
+
+      const cacheKey = getTrackKey(track);
+      const query = `${track.title} ${track.artist || ""}`.trim();
+
       const originalHtml = btnEl ? btnEl.innerHTML : null;
       if (btnEl) {
         btnEl.disabled = true;
-        btnEl.innerHTML = `<span class="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin inline-block"></span>`;
+        btnEl.classList.add("opacity-70", "cursor-wait");
       }
 
-      showToast(`Menyiapkan unduhan: ${track.name}...`, "info");
+      showToast(`Menyiapkan unduhan MP3: ${track.title}...`);
 
       try {
-        let downloadHref = null;
+        let mp3Url = track.mp3_url || mp3Cache.get(cacheKey) || null;
+        let resolvedTitle = track.title;
+        let resolvedArtist = track.artist || "";
 
-        // Try spotidown.org scraper first if track has Spotify URL
-        if (track.url && isValidSpotifyUrl(track.url)) {
-          const scraped = await dlScrapeBrowser(track.url);
-          if (scraped.ok && scraped.downloadUrl) {
-            downloadHref = scraped.downloadUrl;
+        if (!mp3Url) {
+          const apiUrl = `${NEXADEV_PLAY_API}${encodeURIComponent(query)}`;
+          const response = await fetch(apiUrl, {
+            method: "GET",
+            headers: { "Accept": "application/json, text/plain, */*" }
+          });
+
+          if (!response.ok) throw new Error(`HTTP Error ${response.status}`);
+
+          const json = await response.json();
+          if (!json || !json.status || !json.data || !json.data.mp3_url) {
+            throw new Error(json?.message || "Link download MP3 tidak tersedia.");
           }
+
+          mp3Url = json.data.mp3_url;
+          resolvedTitle = json.data.title || resolvedTitle;
+          resolvedArtist = json.data.artist || resolvedArtist;
+          mp3Cache.set(cacheKey, mp3Url);
         }
 
-        // Fallback to playable audio stream URL
-        if (!downloadHref && track.audioUrl) {
-          downloadHref = track.audioUrl;
+        const finalFileName = `${resolvedTitle}${resolvedArtist ? " - " + resolvedArtist : ""}`
+          .replace(/[\\/:*?"<>|]+/g, "")
+          .trim() + ".mp3";
+
+        try {
+          const audioRes = await fetch(mp3Url);
+          if (!audioRes.ok) throw new Error("CDN stream response not ok");
+          const blob = await audioRes.blob();
+          const blobUrl = URL.createObjectURL(blob);
+
+          const a = document.createElement("a");
+          a.href = blobUrl;
+          a.download = finalFileName;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 15000);
+          showToast(`Berhasil mengunduh: ${finalFileName}`);
+        } catch (_corsErr) {
+          const a = document.createElement("a");
+          a.href = mp3Url;
+          a.download = finalFileName;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+
+          showToast(`Membuka unduhan MP3: ${finalFileName}`);
         }
-
-        if (!downloadHref) {
-          throw new Error("URL audio tidak ditemukan.");
-        }
-
-        const safeFileName = `${track.artists.join(", ")} - ${track.name}`.replace(/[\\/:*?"<>|]/g, "") + ".m4a";
-
-        // Fetch as Blob so browser forces direct file save instead of opening a tab
-        const audioRes = await fetch(downloadHref);
-        const blob = await audioRes.blob();
-        const blobUrl = URL.createObjectURL(blob);
-
-        const a = document.createElement("a");
-        a.href = blobUrl;
-        a.download = safeFileName;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-
-        setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
-        showToast(`Berhasil mengunduh: ${safeFileName}`, "success");
       } catch (err) {
-        console.error(err);
-        if (track.audioUrl) {
-          window.open(track.audioUrl, "_blank");
-          showToast("Membuka tautan audio untuk disimpan...", "info");
-        } else {
-          showToast("Gagal mengunduh audio. Coba aktifkan Server Node.js di Pengaturan.", "error");
-        }
+        console.error("Download MP3 error:", err);
+        showToast(`Gagal mengunduh MP3: ${err.message}`, true);
       } finally {
-        if (btnEl && originalHtml) {
+        if (btnEl && originalHtml !== null) {
           btnEl.disabled = false;
+          btnEl.classList.remove("opacity-70", "cursor-wait");
           btnEl.innerHTML = originalHtml;
         }
       }
     }
 
-    // Direct URL Downloader Handler (-download <spotify-url>)
-    async function handleDirectUrlSubmit() {
-      const input = document.getElementById("directUrlInput");
-      const url = input.value.trim();
-      const resultBox = document.getElementById("directResultBox");
-      const btn = document.getElementById("directDlBtn");
+    /**
+     * ============================================================================
+     * RENDER DAFTAR LAGU (Baris Bersih: padding 10px 12px, cover 46x46px, judul 14px, artis 12px)
+     * ============================================================================
+     */
+    function renderTrackList(tracks) {
+      trackListEl.innerHTML = "";
 
-      if (!isValidSpotifyUrl(url)) {
-        showToast("Masukkan URL Spotify yang valid (contoh: https://open.spotify.com/track/...)", "error");
+      if (!tracks || tracks.length === 0) {
+        if (currentView === "favorites") {
+          trackListEl.innerHTML = `
+            <div class="rafa-card rounded-2xl p-8 text-center">
+              <div class="w-11 h-11 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-400 flex items-center justify-center mx-auto mb-2.5">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </div>
+              <p class="text-sm font-bold text-white">Belum ada Lagu Favorit</p>
+              <p class="text-xs text-slate-400 mt-1 max-w-md mx-auto">Tekan tombol hati (♥) pada lagu mana pun untuk menyimpannya di sini.</p>
+              <button type="button" onclick="switchView('explore')" class="rafa-btn-primary mt-3.5 px-4 py-2 text-xs">
+                Jelajahi Lagu Sekarang
+              </button>
+            </div>
+          `;
+        }
         return;
       }
 
-      btn.disabled = true;
-      btn.innerHTML = `<span class="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin"></span> Memproses...`;
-      resultBox.classList.remove("hidden");
-      resultBox.innerHTML = `<p class="text-xs text-spotify-subdued">Menghubungi endpoint downloader <code class="text-spotify-green">spotidown.org</code>...</p>`;
+      tracks.forEach((track, index) => {
+        const fullQuery = `${track.title} ${track.artist}`.trim();
+        const isCurrent = activeTrackTitle.toLowerCase() === track.title.toLowerCase();
+        const isFav = isTrackFavorite(track);
 
-      const res = await dlScrapeBrowser(url);
+        const row = document.createElement("div");
+        row.className = `group rafa-card flex items-center gap-3 px-[12px] py-[10px] rounded-xl cursor-pointer ${
+          isCurrent ? "!border-[#1ed760]/60 !bg-[#1ed760]/10" : ""
+        }`;
 
-      btn.disabled = false;
-      btn.innerHTML = `
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line>
-        </svg> Proses & Unduh`;
+        row.addEventListener("click", (e) => {
+          if (e.target.closest(".fav-action-btn") || e.target.closest(".dl-action-btn") || e.target.closest("a")) return;
+          playTrackByTitle(fullQuery, track);
+        });
 
-      if (res.ok && res.downloadUrl) {
-        const trackIdMatch = url.match(/track\/([A-Za-z0-9]+)/);
-        const tid = trackIdMatch ? trackIdMatch[1] : Date.now().toString();
-        const customTrack = {
-          id: tid,
-          name: `Spotify Track (${tid.slice(0, 8)})`,
-          artists: ["Spotify Downloader"],
-          album: res.source,
-          cover: "https://placehold.co/300x300/181818/1DB954?text=Spotify+DL",
-          url,
-          durationMs: 180000,
-          audioUrl: res.downloadUrl
+        row.innerHTML = `
+          <!-- Nomor Urut -->
+          <div class="w-5 text-center shrink-0">
+            <span class="text-xs font-bold ${isCurrent ? "text-[#1ed760]" : "text-slate-400"}">${index + 1}</span>
+          </div>
+
+          <!-- Thumbnail Cover Kotak Membulat 46x46px -->
+          <img
+            src="${escapeHtml(track.cover || 'https://placehold.co/100x100/121622/1ed760?text=Music')}"
+            onerror="this.src='https://placehold.co/100x100/121622/1ed760?text=Music'"
+            alt="${escapeHtml(track.title)}"
+            class="w-[46px] h-[46px] rounded-lg object-cover bg-slate-800 border border-white/10 shrink-0 shadow-sm"
+          />
+
+          <!-- Judul Lagu (14px) & Nama Artis (12px) -->
+          <div class="flex-1 min-w-0">
+            <p class="text-[14px] font-bold truncate leading-snug ${isCurrent ? "text-[#1ed760]" : "text-white"}">
+              ${escapeHtml(track.title)}
+            </p>
+            <p class="text-[12px] text-slate-400 truncate mt-0.5">
+              ${escapeHtml(track.artist)}${track.album ? ` • <span class="text-slate-500">${escapeHtml(track.album)}</span>` : ""}
+            </p>
+          </div>
+
+          <!-- Durasi Lagu -->
+          <span class="hidden sm:inline-block text-xs font-medium text-slate-400 tabular-nums whitespace-nowrap shrink-0 mr-1">
+            ${escapeHtml(track.duration || "3:30")}
+          </span>
+
+          <!-- 3 Tombol Aksi Sedang & Rapi: Play Pill, Favorit, Download MP3 -->
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              title="Putar lagu ini"
+              class="rafa-btn-primary h-8 px-3 rounded-full text-xs inline-flex items-center gap-1 whitespace-nowrap"
+            >
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5.14v14l11-7-11-7z"/>
+              </svg>
+              <span class="hidden md:inline">Play</span>
+            </button>
+
+            <button
+              type="button"
+              title="${isFav ? "Hapus dari Favorit" : "Tambah ke Favorit"}"
+              class="fav-action-btn w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 transition ${
+                isFav
+                  ? "bg-rose-500/15 border-rose-500/45 text-rose-500"
+                  : "bg-white/[0.05] border-white/12 text-slate-400 hover:text-rose-400 hover:border-rose-500/35"
+              }"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="${isFav ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              title="Download MP3 (${escapeHtml(track.title)})"
+              class="dl-action-btn h-8 px-2.5 rounded-lg bg-sky-500/10 border border-sky-500/30 text-sky-400 hover:bg-sky-500/20 hover:text-white text-xs font-semibold inline-flex items-center gap-1 whitespace-nowrap shrink-0 transition"
+            >
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span class="hidden lg:inline">MP3</span>
+            </button>
+          </div>
+        `;
+
+        const favBtn = row.querySelector(".fav-action-btn");
+        if (favBtn) {
+          favBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            toggleFavoriteTrack(track, favBtn);
+          });
+        }
+
+        const dlBtn = row.querySelector(".dl-action-btn");
+        if (dlBtn) {
+          dlBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            downloadTrackMp3(track, dlBtn);
+          });
+        }
+
+        trackListEl.appendChild(row);
+      });
+    }
+
+    /**
+     * ============================================================================
+     * FUNGSI UTAMA PLAY DARI API NEXADEV (Dengan Anti-AbortError & canplay)
+     * GET https://api.nexadev.my.id/api/spotifyplay?q={judul_lagu}
+     * ============================================================================
+     */
+    async function playTrackByTitle(queryTitle, fallbackTrack = null) {
+      const cleanQuery = (queryTitle || "").trim();
+      if (!cleanQuery) return;
+
+      const requestId = ++playRequestId;
+      isLoadingAudio = true;
+
+      if (!audioPlayer.paused) {
+        audioPlayer.pause();
+      }
+
+      audioLoadingOverlay.classList.remove("hidden");
+      audioLoadingOverlay.classList.add("flex");
+      playerMeta.textContent = "Memuat stream NexaDev...";
+
+      if (fallbackTrack) {
+        currentPlayingTrack = fallbackTrack;
+        playerTitle.textContent = fallbackTrack.title;
+        playerArtist.textContent = fallbackTrack.artist;
+        if (fallbackTrack.cover) playerCover.src = fallbackTrack.cover;
+        syncHeroAndPlayerFavButtons();
+      } else {
+        playerTitle.textContent = cleanQuery;
+      }
+
+      try {
+        const apiUrl = `${NEXADEV_PLAY_API}${encodeURIComponent(cleanQuery)}`;
+        const response = await fetch(apiUrl, {
+          method: "GET",
+          headers: { "Accept": "application/json, text/plain, */*" }
+        });
+
+        if (requestId !== playRequestId) return;
+        if (!response.ok) throw new Error(`HTTP Error ${response.status}`);
+
+        const json = await response.json();
+        if (requestId !== playRequestId) return;
+
+        if (!json || !json.status || !json.data || !json.data.mp3_url) {
+          throw new Error(json?.message || "URL audio MP3 tidak tersedia dari API.");
+        }
+
+        const data = json.data;
+        const resolvedTrack = {
+          id: (data.spotify_url || "").split("/").pop() || (fallbackTrack && fallbackTrack.id) || Date.now().toString(),
+          title: data.title || cleanQuery,
+          artist: data.artist || (fallbackTrack && fallbackTrack.artist) || "Unknown Artist",
+          album: data.album || (fallbackTrack && fallbackTrack.album) || "Spotify",
+          duration: data.duration || (fallbackTrack && fallbackTrack.duration) || "3:30",
+          year: data.year || (fallbackTrack && fallbackTrack.year) || "",
+          cover: data.cover || (fallbackTrack && fallbackTrack.cover) || "https://placehold.co/150x150/121622/1ed760?text=Spotify",
+          spotify_url: data.spotify_url || (fallbackTrack && fallbackTrack.spotify_url) || "https://open.spotify.com",
+          mp3_url: data.mp3_url
         };
 
-        resultBox.innerHTML = `
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <span class="text-[11px] font-bold text-spotify-green uppercase">Berhasil (${res.source})</span>
-              <p class="text-sm font-bold text-white mt-0.5">${customTrack.name}</p>
-              <p class="text-xs text-spotify-subdued truncate max-w-md">${escapeHtml(url)}</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button onclick='loadAndPlayTrack(${JSON.stringify(customTrack)})' class="px-4 py-2 rounded-full bg-white text-black text-xs font-bold hover:scale-105 transition">
-                ▶ Putar Sekarang
-              </button>
-              <a href="${res.downloadUrl}" download="spotify-${tid}.mp3" target="_blank" class="px-4 py-2 rounded-full bg-spotify-green text-black text-xs font-bold hover:bg-spotify-greenHover transition">
-                ⬇ Simpan File
-              </a>
-            </div>
-          </div>
-        `;
-        showToast("Tautan unduhan Spotify siap!", "success");
+        mp3Cache.set(getTrackKey(resolvedTrack), data.mp3_url);
+        currentPlayingTrack = resolvedTrack;
+        activeTrackTitle = resolvedTrack.title;
+
+        playerTitle.textContent = resolvedTrack.title;
+        playerArtist.textContent = resolvedTrack.artist;
+        playerCover.src = resolvedTrack.cover;
+        totalDurationLabel.textContent = resolvedTrack.duration;
+        playerMeta.textContent = `${resolvedTrack.album} • ${json.author || "NexaDev"}`;
+
+        updateHeroBanner(resolvedTrack, "Sedang Diputar");
+        syncHeroAndPlayerFavButtons();
+
+        if (currentView === "favorites") {
+          renderTrackList(favoriteTracks);
+        } else {
+          renderTrackList(currentTracks);
+        }
+
+        audioPlayer.src = data.mp3_url;
+
+        await new Promise((resolve, reject) => {
+          if (requestId !== playRequestId) return resolve();
+
+          const onCanPlay = () => {
+            cleanup();
+            resolve();
+          };
+          const onError = () => {
+            cleanup();
+            reject(new Error("Stream audio gagal dimuat oleh browser."));
+          };
+          const cleanup = () => {
+            audioPlayer.removeEventListener("canplay", onCanPlay);
+            audioPlayer.removeEventListener("error", onError);
+          };
+
+          audioPlayer.addEventListener("canplay", onCanPlay, { once: true });
+          audioPlayer.addEventListener("error", onError, { once: true });
+          audioPlayer.load();
+        });
+
+        if (requestId !== playRequestId) return;
+
+        const playPromise = audioPlayer.play();
+        if (playPromise !== undefined) {
+          await playPromise;
+        }
+
+        if (requestId === playRequestId) {
+          showToast(`Memutar: ${resolvedTrack.title} - ${resolvedTrack.artist}`);
+        }
+      } catch (error) {
+        if (error && error.name === "AbortError") return;
+        if (requestId === playRequestId) {
+          console.error("Gagal memutar lagu:", error);
+          playerMeta.textContent = "Gagal memuat audio. Coba lagu lain.";
+          showToast(`Gagal memutar lagu: ${error.message}`, true);
+        }
+      } finally {
+        if (requestId === playRequestId) {
+          isLoadingAudio = false;
+          audioLoadingOverlay.classList.add("hidden");
+          audioLoadingOverlay.classList.remove("flex");
+        }
+      }
+    }
+
+    function togglePlayPause() {
+      if (isLoadingAudio) return;
+
+      if (!audioPlayer.src) {
+        const listSource = currentView === "favorites" && favoriteTracks.length > 0 ? favoriteTracks : currentTracks;
+        const firstTrack = listSource[0] || DEFAULT_TRACKS[0];
+        playTrackByTitle(`${firstTrack.title} ${firstTrack.artist}`, firstTrack);
+        return;
+      }
+
+      if (audioPlayer.paused) {
+        audioPlayer.play().catch((err) => {
+          if (err && err.name === "AbortError") return;
+          showToast("Klik tombol Play hijau pada daftar lagu untuk memulai.", true);
+        });
       } else {
-        resultBox.innerHTML = `
-          <div class="flex flex-col gap-2">
-            <p class="text-xs text-amber-400 font-semibold">⚠ ${escapeHtml(res.error || "Endpoint spotidown.org membutuhkan Node.js Backend lokal")}</p>
-            <p class="text-xs text-spotify-subdued">Gunakan kolom pencarian di atas untuk mencari judul lagunya secara langsung dan memutar/mengunduhnya tanpa batas, atau jalankan <code class="text-white">server.js</code> dari menu Pengaturan.</p>
-          </div>
-        `;
+        audioPlayer.pause();
       }
     }
 
-    // =========================================================================
-    // FAVORITES SYSTEM (Persistent localStorage + Instant UI Sync)
-    // =========================================================================
-    function isFavorite(trackId) {
-      return state.favorites.some((f) => f.id === trackId);
+    function skipTime(seconds) {
+      if (!audioPlayer.src || !Number.isFinite(audioPlayer.duration)) return;
+      audioPlayer.currentTime = Math.min(
+        Math.max(0, audioPlayer.currentTime + seconds),
+        audioPlayer.duration
+      );
     }
 
-    function toggleFavoriteById(trackId) {
-      const track = findTrackById(trackId);
-      if (!track) return;
-
-      const existsIndex = state.favorites.findIndex((f) => f.id === trackId);
-      if (existsIndex > -1) {
-        state.favorites.splice(existsIndex, 1);
-        showToast(`Dihapus dari Favorit: ${track.name}`, "info");
+    let lastVolume = 0.85;
+    function toggleMute() {
+      if (audioPlayer.volume > 0) {
+        lastVolume = audioPlayer.volume;
+        audioPlayer.volume = 0;
+        volumeSlider.value = 0;
       } else {
-        state.favorites.unshift({ ...track });
-        showToast(`Ditambahkan ke Favorit: ${track.name}`, "success");
+        audioPlayer.volume = lastVolume || 0.85;
+        volumeSlider.value = audioPlayer.volume;
       }
+      updateVolumeIcon();
+    }
 
-      saveFavorites();
-      updateFavoritesUI();
-      updatePlayerUI();
-
-      // Animate player fav button if matching
-      if (state.currentTrack && state.currentTrack.id === trackId) {
-        const btn = document.getElementById("playerFavBtn");
-        btn.classList.remove("heart-pop");
-        void btn.offsetWidth;
-        btn.classList.add("heart-pop");
-      }
-
-      if (state.activeTab === "search") {
-        renderSearchResults(state.tracks, document.getElementById("searchInput").value);
-      } else if (state.activeTab === "favorites") {
-        renderFavoritesPage();
+    function updateVolumeIcon() {
+      const volIconHigh = document.getElementById("volIconHigh");
+      const volIconMute = document.getElementById("volIconMute");
+      if (audioPlayer.volume === 0) {
+        volIconHigh.classList.add("hidden");
+        volIconMute.classList.remove("hidden");
+      } else {
+        volIconHigh.classList.remove("hidden");
+        volIconMute.classList.add("hidden");
       }
     }
 
-    function toggleCurrentFavorite() {
-      if (!state.currentTrack) {
-        showToast("Putar lagu terlebih dahulu", "info");
-        return;
+    function updateClearButtonVisibility() {
+      if (searchInput.value.trim().length > 0) {
+        clearSearchBtn.classList.remove("hidden");
+        clearSearchBtn.classList.add("flex");
+      } else {
+        clearSearchBtn.classList.add("hidden");
+        clearSearchBtn.classList.remove("flex");
       }
-      toggleFavoriteById(state.currentTrack.id);
     }
 
-    function saveFavorites() {
-      localStorage.setItem(STORAGE_FAV_KEY, JSON.stringify(state.favorites));
+    function clearSearchInput() {
+      searchInput.value = "";
+      updateClearButtonVisibility();
+      searchInput.focus();
+      currentTracks = [...DEFAULT_TRACKS];
+      switchView("explore");
+      updateHeroBanner(DEFAULT_TRACKS[0], "Lagu Teratas");
     }
 
-    function updateFavoritesUI() {
-      const count = state.favorites.length;
-      document.getElementById("favCountBadge").textContent = count;
-      document.getElementById("mFavCount").textContent = count;
-      document.getElementById("favSummaryText").textContent = `${count} lagu tersimpan di perangkat Anda`;
-
-      const sidebarList = document.getElementById("sidebarFavList");
-      if (count === 0) {
-        sidebarList.innerHTML = `
-          <div class="p-3 rounded-lg bg-spotify-elevated/60 text-xs text-spotify-subdued text-center">
-            Belum ada lagu favorit. Klik ikon ♥ pada lagu untuk menyimpannya.
-          </div>
-        `;
-        return;
-      }
-
-      sidebarList.innerHTML = state.favorites
-        .slice(0, 8)
-        .map(
-          (fav, idx) => `
-          <div onclick="playTrackFromList(state.favorites, ${idx})" class="flex items-center gap-2.5 p-1.5 rounded-lg hover:bg-spotify-elevated cursor-pointer group transition">
-            <img src="${fav.cover}" class="w-9 h-9 rounded object-cover shrink-0" />
-            <div class="min-w-0 flex-1">
-              <p class="text-xs font-semibold text-white group-hover:text-spotify-green truncate">${escapeHtml(fav.name)}</p>
-              <p class="text-[11px] text-spotify-subdued truncate">${escapeHtml(fav.artists.join(", "))}</p>
-            </div>
-          </div>
-        `
-        )
-        .join("");
-    }
-
-    function renderFavoritesPage() {
-      const container = document.getElementById("favoritesListContainer");
-      if (state.favorites.length === 0) {
-        container.innerHTML = `
-          <div class="py-16 text-center flex flex-col items-center gap-3 bg-spotify-elevated/40 rounded-2xl border border-white/5">
-            <svg class="w-12 h-12 text-spotify-subdued/50" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-            </svg>
-            <h3 class="text-base font-bold">Koleksi Favorit Masih Kosong</h3>
-            <p class="text-xs text-spotify-subdued max-w-sm">Cari lagu favorit Anda dan tekan ikon hati untuk menyimpannya di sini agar mudah diputar atau diunduh kapan saja.</p>
-            <button onclick="switchTab('search')" class="mt-2 px-5 py-2 rounded-full bg-white text-black text-xs font-bold hover:scale-105 transition">Jelajahi Lagu</button>
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = state.favorites
-        .map((track, idx) => createTrackRowHTML(track, idx, "favorites"))
-        .join("");
-    }
-
-    function playAllFavorites() {
-      if (state.favorites.length === 0) {
-        showToast("Belum ada lagu di daftar Favorit", "info");
-        return;
-      }
-      playTrackFromList(state.favorites, 0);
-    }
-
-    // =========================================================================
-    // SETTINGS MODAL & UTILITIES
-    // =========================================================================
-    function openSettingsModal() {
-      document.getElementById("settingsModal").classList.remove("hidden");
-    }
-
-    function closeSettingsModal() {
-      document.getElementById("settingsModal").classList.add("hidden");
-    }
-
-    function saveBackendSettings() {
-      const val = document.getElementById("customBackendInput").value.trim();
-      state.customBackend = val;
-      localStorage.setItem(STORAGE_BACKEND_KEY, val);
-      document.getElementById("engineStatusPill").textContent = val ? "Custom Backend" : "Hybrid Live";
-      showToast("Pengaturan endpoint disimpan!", "success");
-      closeSettingsModal();
-    }
-
-    function copyServerCode() {
-      const code = document.getElementById("serverCodeBlock").innerText;
-      const textarea = document.createElement("textarea");
-      textarea.value = code;
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand("copy");
-      document.body.removeChild(textarea);
-      showToast("Kode server.js berhasil disalin!", "success");
-    }
-
-    function showToast(message, type = "info") {
-      const container = document.getElementById("toastContainer");
-      const toast = document.createElement("div");
-
-      const borderClass =
-        type === "success"
-          ? "border-spotify-green/50 bg-[#18261d]"
-          : type === "error"
-          ? "border-red-500/50 bg-[#261818]"
-          : type === "play"
-          ? "border-spotify-green/40 bg-[#181818]"
-          : "border-white/15 bg-[#1e1e1e]";
-
-      const dotColor =
-        type === "error" ? "bg-red-500" : "bg-spotify-green";
-
-      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border ${borderClass} shadow-2xl text-xs font-medium text-white transform transition-all duration-300 translate-y-2 opacity-0`;
-      toast.innerHTML = `
-        <span class="w-2 h-2 rounded-full ${dotColor} shrink-0"></span>
-        <span class="truncate">${escapeHtml(message)}</span>
-      `;
-
-      container.appendChild(toast);
-      requestAnimationFrame(() => {
-        toast.classList.remove("translate-y-2", "opacity-0");
-      });
-
-      setTimeout(() => {
-        toast.classList.add("opacity-0", "translate-y-1");
-        setTimeout(() => toast.remove(), 300);
-      }, 2800);
-    }
-
-    function formatDuration(ms) {
-      const totalSec = Math.floor(ms / 1000);
-      const mins = Math.floor(totalSec / 60);
-      const secs = totalSec % 60;
-      return `${mins}:${secs < 10 ? "0" : ""}${secs}`;
-    }
-
-    function formatSeconds(sec) {
-      if (!sec || isNaN(sec)) return "0:00";
-      const mins = Math.floor(sec / 60);
-      const secs = Math.floor(sec % 60);
-      return `${mins}:${secs < 10 ? "0" : ""}${secs}`;
+    function quickSearch(keyword) {
+      searchInput.value = keyword;
+      updateClearButtonVisibility();
+      searchSongs(keyword);
     }
 
     function escapeHtml(str) {
-      if (!str) return "";
-      return String(str)
+      return String(str || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
     }
+
+    /**
+     * ============================================================================
+     * EVENT LISTENERS (Termasuk Pencarian Real-time Saat Mengetik)
+     * ============================================================================
+     */
+    searchInput.addEventListener("input", () => {
+      updateClearButtonVisibility();
+      clearTimeout(liveSearchDebounce);
+      const q = searchInput.value.trim();
+      if (!q) {
+        currentTracks = [...DEFAULT_TRACKS];
+        switchView("explore");
+        updateHeroBanner(DEFAULT_TRACKS[0], "Lagu Teratas");
+        return;
+      }
+      liveSearchDebounce = setTimeout(() => {
+        searchSongs(q);
+      }, 450);
+    });
+
+    searchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      clearTimeout(liveSearchDebounce);
+      const q = searchInput.value.trim();
+      if (q) {
+        searchSongs(q);
+      } else {
+        clearSearchInput();
+      }
+    });
+
+    audioPlayer.addEventListener("play", () => {
+      iconPlay.classList.add("hidden");
+      iconPause.classList.remove("hidden");
+      equalizerAnim.classList.remove("hidden");
+      equalizerAnim.classList.add("flex");
+    });
+
+    audioPlayer.addEventListener("pause", () => {
+      iconPlay.classList.remove("hidden");
+      iconPause.classList.add("hidden");
+      equalizerAnim.classList.add("hidden");
+      equalizerAnim.classList.remove("flex");
+    });
+
+    audioPlayer.addEventListener("timeupdate", () => {
+      if (!Number.isFinite(audioPlayer.duration) || audioPlayer.duration <= 0) return;
+      const pct = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+      progressBar.value = pct;
+      progressBar.style.background = `linear-gradient(to right, #1ed760 ${pct}%, rgba(255,255,255,0.18) ${pct}%)`;
+      currentTimeLabel.textContent = formatSeconds(audioPlayer.currentTime);
+      totalDurationLabel.textContent = formatSeconds(audioPlayer.duration);
+    });
+
+    progressBar.addEventListener("input", () => {
+      if (!Number.isFinite(audioPlayer.duration) || audioPlayer.duration <= 0) return;
+      audioPlayer.currentTime = (progressBar.value / 100) * audioPlayer.duration;
+    });
+
+    audioPlayer.volume = 0.85;
+    volumeSlider.style.background = `linear-gradient(to right, #1ed760 85%, rgba(255,255,255,0.18) 85%)`;
+    volumeSlider.addEventListener("input", () => {
+      const val = parseFloat(volumeSlider.value);
+      audioPlayer.volume = val;
+      const pct = val * 100;
+      volumeSlider.style.background = `linear-gradient(to right, #1ed760 ${pct}%, rgba(255,255,255,0.18) ${pct}%)`;
+      updateVolumeIcon();
+    });
+
+    audioPlayer.addEventListener("ended", () => {
+      iconPlay.classList.remove("hidden");
+      iconPause.classList.add("hidden");
+      equalizerAnim.classList.add("hidden");
+      equalizerAnim.classList.remove("flex");
+      progressBar.value = 0;
+      progressBar.style.background = "rgba(255,255,255,0.18)";
+      currentTimeLabel.textContent = "0:00";
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      updateFavoriteCounters();
+      syncHeroAndPlayerFavButtons();
+      renderTrackList(currentTracks);
+    });
   </script>
 </body>
 </html>
